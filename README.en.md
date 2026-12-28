@@ -2,11 +2,18 @@
 
 Control the DSH (DeepSeek Harness) running on your computer or server from a HarmonyOS phone. Pair by scanning or pasting an invite: direct on the LAN, through a relay otherwise — the relay only ever sees end-to-end encrypted ciphertext.
 
-- Version: **1.1.3** (versionCode 1000013, 2026-12-24, source on main, phase 1 part 1: snapshots + Git pull; not yet built or submitted to AGC, 1.1.1 in invite testing). Bundle `com.qdmz.dshclient`
+- Version: **1.1.4** (versionCode 1000014, 2026-12-28, parity with Android v1.1.18 chat delivery and offline draft fixes; source fix not yet built or submitted to AGC, 1.1.1 in invite testing). Bundle `com.qdmz.dshclient`
 - Privacy policy: [docs/privacy-policy.md](docs/privacy-policy.md) (zh/en; first-launch consent dialog, no sensitive permission requested before consent)
 - Platform: HarmonyOS 6.1.0 (API 23), ArkTS + ArkUI
 - 中文说明：[README.md](README.md) · Release notes: [RELEASE_NOTES.md](RELEASE_NOTES.md)
 - Like it? Star it on GitHub ⭐ https://github.com/qdmz/dsh-harmony-app
+
+## What's new in 1.1.4 (2026-12-28, parity with Android v1.1.18)
+
+- **Retries & images**: retries reuse the original message ID, immutable content blocks (including images), steering mode and model selection. If the original images are no longer available locally, the app asks you to re-select them instead of silently sending text only.
+- **Offline drafts**: text-only network failures are persisted in an offline queue scoped to host and session, replayed in order when online; host rejections require manual retry; legacy drafts without host info are never auto-sent; unpairing a host clears its drafts.
+- **Delivery & connection**: full snapshot reloads preserve unconfirmed local rows; Companion cold-start retry classification covers localized connection aborts.
+- Version 1.1.4 / 1000014, 9 new zh/en string keys. No new permissions; pairing and chat protocol unchanged. Source fix, not yet built in DevStation or submitted to AGC.
 
 ## What's new in 1.1.3 (2026-12-24, phase 1 part 1: snapshots + Git pull)
 

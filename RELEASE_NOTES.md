@@ -1,5 +1,23 @@
 # Release notes / 版本说明
 
+## 1.1.4（versionCode 1000014，2026-12-28，对齐安卓 v1.1.18）
+
+**中文**
+
+- 聊天重试沿用首次发送的消息 ID、图片、插话模式和模型选择；图片消息重试不会静默变成纯文本，本机已无原图时提示重新选图。
+- 新增离线草稿队列：仅纯文本网络失败自动排队，按电脑、会话隔离，联网后按序自动重发；宿主拒绝后只允许手动重试；无电脑信息的旧草稿不会自动发送；解绑电脑时清空该电脑草稿。
+- 快照重拉保留未确认的本地消息行，避免待重试图文行被冲掉。
+- Companion 冷启动时连接中断的可重试分类补齐 Windows 本地化报错，不误重试鉴权失败或连接被拒。
+- 版本同步至 1.1.4 / 1000014；中英文文案与静态检查脚本同步更新。（源码修复，尚未在华为开发者平台构建/提交）
+
+**English**
+
+- Message retries reuse the original message ID, images, steering mode and model selection. Image-only retries never silently become text-only; if original images are gone, the user is asked to re-select them.
+- New offline draft queue: only text-only network failures are queued automatically, scoped to host and session, replayed in order when back online; host rejections require manual retry; legacy drafts without host info are never auto-sent; unpairing a host clears its drafts.
+- Snapshot reload preserves unconfirmed local rows so pending image retries are not lost.
+- Companion cold-start retry classification now covers localized Windows connection aborts without retrying auth failures or refused connections.
+- Version bumped to 1.1.4 / 1000014, with zh/en strings and static checks updated. (Source fix; not yet built or submitted on Huawei Developer platform.)
+
 ## 1.1.3（versionCode 1000013，2026-12-24）
 
 **中文**

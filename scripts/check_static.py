@@ -47,6 +47,10 @@ for f in sorted((ROOT / "entry/src").rglob("*.ets")):
             # 按界面语言二选一），不是未国际化的界面文案，豁免。
             if f.name == "AiLabel.ets":
                 continue
+            # ChatSend.ets 的中文是系统网络报错关键字（用于匹配不同语言环境下
+            # 的 ECONNABORTED / ECONNRESET 连接中断），不是界面文案，豁免。
+            if f.name == "ChatSend.ets":
+                continue
             failures.append(f"hard-coded Chinese literal {f.relative_to(ROOT)}:{i}: {v!r}")
 missing = used - tables["base"]
 check(not missing, f"T()/TF() keys missing from resources: {sorted(missing)}")

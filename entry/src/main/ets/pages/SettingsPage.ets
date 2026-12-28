@@ -25,6 +25,7 @@ import {
   saveHostSession, setCurrentHost
 } from '../common/Store';
 import { clearHostCache } from '../common/ChatCache';
+import { OfflineDraftQueue } from '../common/OfflineDrafts';
 import { runE2eeSelfTest, SelfTestStep } from '../common/E2eeSelfTest';
 import { loadAndApplyLanguage, loadAndApplyTheme, saveLanguage, saveTheme } from '../common/Theme';
 import { LANG_EN, LANG_SYSTEM, LANG_ZH, T, TF } from '../common/I18n';
@@ -146,6 +147,7 @@ struct SettingsPage {
     const ctx = this.ctx();
     const next: HostSession | null = await removeHostSession(ctx, h.instanceId);
     clearHostCache(ctx, h.instanceId);
+    void OfflineDraftQueue.clearHost(ctx, h.instanceId);
     if (!next) {
       router.clear();
       router.replaceUrl({ url: 'pages/PairPage' });
@@ -326,6 +328,7 @@ struct SettingsPage {
     // 配对页重扫成功后这台会重新加入列表并设为当前。
     const next: HostSession | null = await removeHostSession(ctx, target.instanceId);
     clearHostCache(ctx, target.instanceId);
+    void OfflineDraftQueue.clearHost(ctx, target.instanceId);
     if (!next) {
       router.clear();
       router.replaceUrl({ url: 'pages/PairPage' });

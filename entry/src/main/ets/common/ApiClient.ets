@@ -43,9 +43,9 @@ import { T, TF } from './I18n';
 export const API_PREFIX: string = '/api/mobile/v1';
 /** 随请求头 X-Dsh-App-Version 上报的 App 版本（与 AppScope/app.json5 的 versionName 一致）。 */
 
-export const APP_VERSION: string = '1.1.3';
+export const APP_VERSION: string = '1.1.4';
 /** 与 AppScope/app.json5 versionCode 一致（关于页显示）。 */
-export const APP_VERSION_CODE: number = 1000013;
+export const APP_VERSION_CODE: number = 1000014;
 
 export interface ApiRequestOptions {
   /** 留在 URL 上的查询参数（有序，签名按此顺序）。 */
@@ -647,6 +647,25 @@ export class ApiClient {
       const t: Record<string, Object> = { 'type': 'text', 'text': text };
       content.push(t);
     }
+    const body: Record<string, Object> = {
+      'sessionId': sessionId,
+      'content': content,
+      'clientMessageId': clientMessageId,
+      'mode': mode
+    };
+    if (selection !== null) {
+      const sel: Record<string, Object> = { 'provider': selection.provider, 'model': selection.model };
+      if (selection.reasoningEffort) {
+        sel['reasoningEffort'] = selection.reasoningEffort;
+      }
+      body['modelSelection'] = sel;
+    }
+    await this.request<Record<string, Object>>('POST', API_PREFIX + '/session/send', { body: body });
+  }
+
+  /** 1.1.4：发送已固化的内容块快照（首发 / 手动重试 / 离线回放共用，避免重试时丢图片）。 */
+  async sendBlocks(sessionId: string, content: Object[], clientMessageId: string,
+    mode: string, selection: ModelSelection | null): Promise<void> {
     const body: Record<string, Object> = {
       'sessionId': sessionId,
       'content': content,

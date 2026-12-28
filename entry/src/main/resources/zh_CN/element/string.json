@@ -8431,6 +8431,42 @@
     {
       "name": "gitpull_failed",
       "value": "拉取失败：{0}"
+    },
+    {
+      "name": "send_failed_saved_as_draft",
+      "value": "发送失败，已存离线草稿，联网后自动发送"
+    },
+    {
+      "name": "retry_needs_reattach_images",
+      "value": "原图片已不在本机，请重新选图后发送"
+    },
+    {
+      "name": "draft_pending_auto",
+      "value": "{0} 条待发送，联网后重试"
+    },
+    {
+      "name": "draft_pending_manual",
+      "value": "{0} 条待发送，请手动重试"
+    },
+    {
+      "name": "draft_unassigned_hint",
+      "value": "旧草稿未关联电脑，不会自动发送"
+    },
+    {
+      "name": "draft_old_check_host",
+      "value": "旧草稿 · 请核对电脑"
+    },
+    {
+      "name": "draft_attempts",
+      "value": "已试 {0} 次"
+    },
+    {
+      "name": "draft_copy_to_input",
+      "value": "复制到输入框"
+    },
+    {
+      "name": "draft_sent_count",
+      "value": "已发送 {0} 条排队消息"
     }
   ]
 }

@@ -1,5 +1,13 @@
 # 更新记录
 
+## 1.1.4（2026-12-28，versionCode 1000014，对齐安卓 v1.1.18）
+
+- 新增 `common/ChatSend.ets`（不可变发送快照、失败分类、快照合并、Companion 断连分类）与 `common/OfflineDrafts.ets`（按电脑/会话隔离的持久化离线草稿队列），`Models.ets` 增加 `localBlocks` / `localSelection` / `canQueue`，`ApiClient.ets` 增加 `sendBlocks`。
+- `ChatPage.ets`：首发与重试共用同一 `clientMessageId` 与内容块；纯文本网络失败自动入离线草稿，联网/流恢复后按序重发；顶部草稿横幅支持手动重试、展开、删除与旧草稿复制到输入框；`reloadFull` 改为 `reconcileSnapshot`；图片重试缺原图时提示重新选图。
+- `PreviewPipe.ets`：`pipeHttpRetry` 改用 `isRetryablePipeError`（覆盖 Windows 本地化 ECONNABORTED，不重试鉴权/连接被拒）。
+- `DevicesPage.ets` / `SettingsPage.ets`：删除或解绑电脑时调用 `OfflineDraftQueue.clearHost`。
+- 版本 1.1.4 / 1000014；三份字符串资源新增 9 键；`scripts/check_static.py` 豁免 `ChatSend.ets` 的系统报错关键字。源码修复，尚未经实践中心构建、未提交 AGC。
+
 ## 1.1.3（2026-12-24，versionCode 1000013，一期第一版：快照 + Git pull）
 
 - 工作区快照页（抽屉「工作」组「文件」之后）：页内选工作区（默认本机当前工作区）；列表（新→旧、自动/手动、时间、文件数）、手动创建（可起名）、对比（文件清单 + 行级 diff，`path` 走 X-Dsh-Params）、回滚二次确认（回滚前自动打点、快照后新增文件会被删、忽略目录不受影响）、自动快照开关与保留数设置（默认开/20，1–200，只删超限 auto）。接口 `POST /snapshots/create`、`GET /snapshots/list`、`GET /snapshots/diff`、`POST /snapshots/restore`、`POST /snapshots/config`。

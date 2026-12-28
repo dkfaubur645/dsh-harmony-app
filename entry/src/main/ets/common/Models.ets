@@ -231,6 +231,12 @@ export interface ChatMessage {
   localState?: string;
   /** 本地乐观行运行中发送的模式：'queue'（排队）| 'steer'（插话）；非运行中发送不设。 */
   localMode?: string;
+  /** 1.1.4：一次发送的不可变内容块快照，重试原样重放（含图片），不重新读输入框。 */
+  localBlocks?: ContentBlock[];
+  /** 1.1.4：随该条消息发送的模型选择，重试沿用。 */
+  localSelection?: ModelSelection;
+  /** 1.1.4：是否允许纯文本网络失败时自动进离线草稿队列（含图片时为 false）。 */
+  canQueue?: boolean;
   /** kind=question-reply：一次提问与回答（宿主 question-reply.js）。 */
   questionReply?: QuestionReply;
   /** 引用模式下暂时取不回的图片。 */

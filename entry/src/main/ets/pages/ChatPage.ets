@@ -41,6 +41,11 @@ import { b64urlEncode } from '../common/Bytes';
 import { randomBytes } from '../common/E2ee';
 import { CachedChat, getScrollMemo, loadChat, saveChat, ScrollMemo, setScrollMemo } from '../common/ChatCache';
 import {
+  ChatRequest, DraftTarget, SendResult, buildChatRequest, classifySendError, reconcileSnapshot,
+  requestBlocksPayload, requestFromMessage, validTarget
+} from '../common/ChatSend';
+import { OfflineDraft, OfflineDraftQueue, isLegacyDraft } from '../common/OfflineDrafts';
+import {
   chunkText, frameType, LiveStepsFrame, mergeLiveSteps, parseApproval, parseLiveSteps, parseQuestion,
   parseQuestionReply, seqOf
 } from '../common/Frames';
@@ -193,6 +198,13 @@ struct ChatPage {
   @State forgeLoading: boolean = false;
   // 1.0.9：扩展卡片状态回写（GET /extension/cards，cardId → 最新标题/说明）
   @State extCardStates: ExtCardState[] = [];
+  // 1.1.4：离线草稿横幅（按电脑 + 会话隔离）
+  @State draftMine: OfflineDraft[] = [];
+  @State draftLegacy: OfflineDraft[] = [];
+  @State draftExpanded: boolean = false;
+  @State draftRetrying: boolean = false;
+  private drafts: OfflineDraftQueue | null = null;
+  private draftTarget: DraftTarget = { instanceId: '', sessionId: '' };
 
   private sessionId: string = '';
   /** 本页会话所属宿主 instanceId：消息缓存/阅读位置按它隔离。 */
@@ -235,6 +247,9 @@ struct ChatPage {
       return;
     }
     this.hostId = session.instanceId;
+    this.draftTarget = { instanceId: session.instanceId, sessionId: sid };
+    this.drafts = await OfflineDraftQueue.open(ctx);
+    this.refreshDrafts();
     const identity: DeviceIdentity = await loadOrCreateDeviceIdentity(ctx, T('device_name_harmonyos_phone'));
     const client: ApiClient = new ApiClient(ctx, session, identity, (s: HostSession) => {
       void saveHostSession(ctx, s);
@@ -267,6 +282,7 @@ struct ChatPage {
     AppStorage.setOrCreate<string>(KEY_OPEN_SESSION, this.sessionId);
     this.openStream();
     this.startWatchdog();
+    void this.flushDrafts(false);
   }
 
   onPageShow(): void {
@@ -277,6 +293,7 @@ struct ChatPage {
     AppStorage.setOrCreate<string>(KEY_OPEN_SESSION, this.sessionId);
     void this.loadSubagents(); // 从子代理页回来时活动状态可能变了
     void this.loadExtCards(); // 从扩展页回来时卡状态可能已被回写
+    void this.flushDrafts(false);
     // 从后台/别的页回来：流不在就立刻重连，并补一次增量
     if (this.stream === null) {
       this.reconnectAttempt = 0;
@@ -316,6 +333,7 @@ struct ChatPage {
       clearTimeout(this.pullTimer);
       this.pullTimer = -1;
     }
+    this.drafts = null;
     setAttachmentFetcher(null);
   }
 
@@ -523,11 +541,12 @@ struct ChatPage {
     }
     try {
       const result: MessagesResult = await this.client.getMessages(this.sessionId, { limit: PAGE_LIMIT } as GetMessagesOpts);
-      const locals: ChatMessage[] = this.messages.filter((m: ChatMessage) => m.localState !== undefined);
-      this.messages = result.items.concat(locals);
+      // 宿主已确认的行用宿主版本覆盖，未确认的乐观行（含待重试的图文）保留
+      this.messages = reconcileSnapshot(result.items, this.messages);
       this.lastSeq = result.lastSeq;
       this.hasMore = result.hasMore;
       this.errorText = '';
+      this.refreshDrafts();
       this.schedulePersist();
       this.onNewContent();
     } catch (e) {
@@ -655,6 +674,8 @@ struct ChatPage {
       if (wasDown) {
         // 断线期间可能漏了东西：补一次增量（流本身也会按 lastSeq 回放）
         this.schedulePull();
+        // 网络恢复：按序重发本会话的离线草稿
+        void this.flushDrafts(false);
       }
     }
   }
@@ -873,15 +894,20 @@ struct ChatPage {
     // 模式只在运行中才有区别：非运行中一律原发送（queue），不带插话标记。
     const wasRunning: boolean = this.running;
     const mode: string = wasRunning && this.sendMode === 'steer' ? 'steer' : 'queue';
+    // 一次发送的不可变快照：正文、内容块、模式、模型选择、去重 ID 首发即固定
+    const req: ChatRequest = buildChatRequest(text, images, mode, this.pendingSel, clientMessageId);
     const optimistic: ChatMessage = {
       id: 'local-' + clientMessageId,
       role: 'user',
-      text: text,
+      text: req.text,
       clientMessageId: clientMessageId,
       time: Date.now(),
       images: shown.length > 0 ? shown : undefined,
       localState: 'sending',
-      localMode: wasRunning ? mode : undefined
+      localMode: wasRunning ? mode : undefined,
+      localBlocks: req.blocks,
+      localSelection: req.selection !== null ? req.selection : undefined,
+      canQueue: req.canQueue
     };
     this.pendingImages.set(clientMessageId, images);
     this.messages = this.messages.concat([optimistic]);
@@ -890,37 +916,69 @@ struct ChatPage {
     this.sendMode = 'queue'; // 发出即复位，下一条不会误带插话
     this.followTail = true;
     this.onNewContent();
-    await this.deliver(optimistic, text, images, mode, wasRunning);
+    await this.deliver(req, wasRunning);
   }
 
-  /** 真正发出（首次与重试共用同一个 clientMessageId 与同一个 mode）。 */
-  private async deliver(local: ChatMessage, text: string, images: OutgoingImage[], mode: string,
-    wasRunning: boolean): Promise<void> {
-    if (!this.client) {
+  private localRowOf(clientMessageId: string): ChatMessage | undefined {
+    for (const m of this.messages) {
+      if (m.clientMessageId === clientMessageId && m.localState !== undefined) {
+        return m;
+      }
+    }
+    return undefined;
+  }
+
+  /** 真正发出（首发与重试共用同一个快照与 clientMessageId，宿主按它去重）。 */
+  private async deliver(req: ChatRequest, wasRunning: boolean): Promise<void> {
+    if (!this.client || !req.clientMessageId || req.blocks.length === 0) {
       return;
     }
+    const cmId: string = req.clientMessageId;
+    const existing: ChatMessage | undefined = this.localRowOf(cmId);
+    if (existing !== undefined) {
+      const st: string = existing.localState ? existing.localState : '';
+      if (st === '' || st === 'sent' || st === 'sending') {
+        return; // 已确认或正在发送，绝不重复投递
+      }
+      this.setLocalState(cmId, 'sending');
+    }
     this.sending = true;
-    const cmId: string = local.clientMessageId ? local.clientMessageId : '';
     try {
-      await this.client.sendContent(this.sessionId, text, images, cmId, mode, this.pendingSel);
-      this.pendingSel = null;
+      await this.client.sendBlocks(this.sessionId, requestBlocksPayload(req), cmId, req.mode, req.selection);
+      if (req.selection !== null && this.pendingSel === req.selection) {
+        this.pendingSel = null;
+      }
       this.running = true;
       this.setLocalState(cmId, 'sent');
-      if (wasRunning && cmId) {
-        this.addMark(cmId, mode === 'steer' ? 'steer' : 'queue');
-      }
       if (wasRunning) {
+        this.addMark(cmId, req.mode === 'steer' ? 'steer' : 'queue');
         promptAction.showToast({
-          message: mode === 'steer' ? T('steered_injected_into_the_current') : T('queued_sends_after_this_turn_ends')
+          message: req.mode === 'steer' ? T('steered_injected_into_the_current') : T('queued_sends_after_this_turn_ends')
         });
       }
       await this.pullIncremental();
       void this.loadModels();
     } catch (e) {
-      this.setLocalState(cmId, 'failed');
-      promptAction.showToast({
-        message: e instanceof ApiError ? e.userText() : (T('send_failed_2') + (e as Error).message)
-      });
+      // 若实时流里已收到宿主回显，丢失 HTTP 回执不算失败
+      const row: ChatMessage | undefined = this.localRowOf(cmId);
+      if (row !== undefined && row.localState === undefined) {
+        this.running = true;
+        return;
+      }
+      const result: SendResult = classifySendError(e as Object);
+      if (req.canQueue && result === 'offline' && this.drafts !== null && validTarget(this.draftTarget)) {
+        // 纯文本网络失败转为持久化草稿；横幅成为唯一重试入口，避免双入口重发
+        this.messages = this.messages.filter((m: ChatMessage) =>
+          !(m.clientMessageId === cmId && m.localState !== undefined));
+        this.drafts.enqueue(this.draftTarget, req.text, req.mode, cmId, req.selection);
+        this.refreshDrafts();
+        promptAction.showToast({ message: T('send_failed_saved_as_draft') });
+      } else {
+        this.setLocalState(cmId, 'failed');
+        promptAction.showToast({
+          message: e instanceof ApiError ? e.userText() : (T('send_failed_2') + (e as Error).message)
+        });
+      }
     } finally {
       this.sending = false;
     }
@@ -937,7 +995,10 @@ struct ChatPage {
           clientMessageId: m.clientMessageId,
           time: m.time,
           localState: state,
-          localMode: m.localMode
+          localMode: m.localMode,
+          localBlocks: m.localBlocks,
+          localSelection: m.localSelection,
+          canQueue: m.canQueue
         };
         return copy;
       }
@@ -946,12 +1007,72 @@ struct ChatPage {
   }
 
   async retry(m: ChatMessage): Promise<void> {
+    if (this.sending) {
+      return;
+    }
     const cmId: string = m.clientMessageId ? m.clientMessageId : '';
-    const images: OutgoingImage[] | undefined = this.pendingImages.get(cmId);
-    this.setLocalState(cmId, 'sending');
+    const fallback: OutgoingImage[] | undefined = cmId ? this.pendingImages.get(cmId) : undefined;
+    const req: ChatRequest | null = requestFromMessage(m, fallback);
+    if (req === null) {
+      promptAction.showToast({ message: T('retry_needs_reattach_images') });
+      return;
+    }
     // 重试沿用当初的模式；但本轮已经结束时插话无从打断，按普通发送走。
-    const mode: string = this.running && m.localMode === 'steer' ? 'steer' : 'queue';
-    await this.deliver(m, m.text ? m.text : '', images !== undefined ? images : [], mode, this.running);
+    const replay: ChatRequest = {
+      clientMessageId: req.clientMessageId,
+      text: req.text,
+      blocks: req.blocks,
+      mode: this.running && req.mode === 'steer' ? 'steer' : 'queue',
+      selection: req.selection,
+      canQueue: req.canQueue
+    };
+    await this.deliver(replay, this.running);
+  }
+
+  /* ── 离线草稿（按电脑 + 会话隔离，联网后自动按序重发） ─────────────── */
+
+  private refreshDrafts(): void {
+    if (this.drafts === null) {
+      this.draftMine = [];
+      this.draftLegacy = [];
+      return;
+    }
+    this.draftMine = validTarget(this.draftTarget) ? this.drafts.forTarget(this.draftTarget) : [];
+    this.draftLegacy = this.drafts.legacyFor(this.draftTarget);
+  }
+
+  private async sendDraft(d: OfflineDraft): Promise<SendResult> {
+    if (!this.client || !d.clientMessageId || !d.text.trim()) {
+      return 'failed';
+    }
+    const req: ChatRequest = buildChatRequest(d.text, [], d.mode, d.modelSelection, d.clientMessageId);
+    try {
+      await this.client.sendBlocks(this.sessionId, requestBlocksPayload(req),
+        req.clientMessageId, req.mode, req.selection);
+      this.pendingSel = null;
+      this.running = true;
+      this.schedulePull();
+      return 'sent';
+    } catch (e) {
+      return classifySendError(e as Object);
+    }
+  }
+
+  private async flushDrafts(manual: boolean): Promise<void> {
+    if (this.drafts === null || this.client === null || !validTarget(this.draftTarget) || this.draftRetrying) {
+      return;
+    }
+    this.draftRetrying = true;
+    try {
+      const sent: number = await this.drafts.flush(this.draftTarget,
+        async (d: OfflineDraft): Promise<SendResult> => await this.sendDraft(d), manual);
+      this.refreshDrafts();
+      if (sent > 0) {
+        promptAction.showToast({ message: TF('draft_sent_count', sent) });
+      }
+    } finally {
+      this.draftRetrying = false;
+    }
   }
 
   async stop(): Promise<void> {
@@ -2847,6 +2968,82 @@ struct ChatPage {
   }
 
   @Builder
+  draftBanner() {
+    if (this.draftMine.length > 0 || this.draftLegacy.length > 0) {
+      Column() {
+        Row() {
+          Text(this.draftMine.length === 0 ? T('draft_unassigned_hint') :
+            (this.draftMine[0].manualOnly ? TF('draft_pending_manual', this.draftMine.length) :
+              TF('draft_pending_auto', this.draftMine.length)))
+            .fontSize(FontSize.CAPTION)
+            .fontColor($r('app.color.warning'))
+            .layoutWeight(1)
+          if (this.draftMine.length > 0) {
+            Text(this.draftRetrying ? '…' : T('retry'))
+              .fontSize(FontSize.CAPTION)
+              .fontColor($r('app.color.accent'))
+              .padding({ left: Space.S })
+              .onClick(() => {
+                void this.flushDrafts(true);
+              })
+          }
+          Text(this.draftExpanded ? '▴' : '▾')
+            .fontSize(FontSize.CAPTION)
+            .fontColor($r('app.color.warning'))
+            .padding({ left: Space.S })
+            .onClick(() => {
+              this.draftExpanded = !this.draftExpanded;
+            })
+        }
+        .width('100%')
+        .alignItems(VerticalAlign.Center)
+        if (this.draftExpanded) {
+          ForEach(this.draftMine.concat(this.draftLegacy), (d: OfflineDraft) => {
+            Row() {
+              Column() {
+                Text(d.text)
+                  .fontSize(FontSize.CAPTION)
+                  .fontColor($r('app.color.text_primary'))
+                  .maxLines(2)
+                  .textOverflow({ overflow: TextOverflow.Ellipsis })
+                Text((isLegacyDraft(d, this.draftTarget) ? T('draft_old_check_host') + ' · ' : '') +
+                  (d.attempts > 0 ? TF('draft_attempts', d.attempts) : ''))
+                  .fontSize(FontSize.MICRO)
+                  .fontColor($r('app.color.text_tertiary'))
+              }
+              .layoutWeight(1)
+              if (isLegacyDraft(d, this.draftTarget)) {
+                Text(T('draft_copy_to_input'))
+                  .fontSize(FontSize.CAPTION)
+                  .fontColor($r('app.color.accent'))
+                  .padding({ left: Space.S })
+                  .onClick(() => {
+                    this.inputText = d.text;
+                  })
+              }
+              Text(T('delete'))
+                .fontSize(FontSize.CAPTION)
+                .fontColor($r('app.color.danger'))
+                .padding({ left: Space.S })
+                .onClick(() => {
+                  if (this.drafts !== null) {
+                    this.drafts.remove(d.id);
+                    this.refreshDrafts();
+                  }
+                })
+            }
+            .width('100%')
+            .padding({ top: Space.XS, bottom: Space.XS })
+          }, (d: OfflineDraft) => d.id)
+        }
+      }
+      .width('100%')
+      .padding({ left: Space.PAGE, right: Space.PAGE, top: Space.XS, bottom: Space.XS })
+      .backgroundColor($r('app.color.warning_surface'))
+    }
+  }
+
+  @Builder
   moreRow(label: string, action: () => void) {
     Row() {
       Text(label)
@@ -2885,6 +3082,7 @@ struct ChatPage {
             .width('100%')
             .padding({ left: Space.PAGE, right: Space.PAGE, bottom: Space.XS })
         }
+        this.draftBanner()
         Stack({ alignContent: Alignment.BottomEnd }) {
           List({ scroller: this.scroller }) {
             if (this.loadingOlder) {

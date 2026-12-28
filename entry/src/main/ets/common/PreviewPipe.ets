@@ -29,6 +29,7 @@ import socket from '@ohos.net.socket';
 import { BusinessError } from '@ohos.base';
 import { API_PREFIX, ApiClient, WsTarget } from './ApiClient';
 import { ApiError } from './Models';
+import { isRetryablePipeError } from './ChatSend';
 import { utf8Decode, utf8Encode } from './Bytes';
 import { T, TF } from './I18n';
 
@@ -444,15 +445,20 @@ export async function pipeHttp(client: ApiClient, port: number, method: string, 
   });
 }
 
-/** 幂等请求遇到管道抖动（空回 / 半截 / 握手 EOF）时再试一次。 */
+/**
+ * 幂等请求遇到管道抖动（空回 / 半截 / 握手 EOF / 冷启动时连接被中断）时再试一次。
+ * 对齐安卓 v1.1.18 DshCompanion.retryable：包含 Windows 本地化的 WSAECONNABORTED 等，
+ * 但不重试连接被拒、超时或 HTTP 鉴权失败。
+ */
 export async function pipeHttpRetry(client: ApiClient, port: number, method: string, path: string,
   headers: Record<string, string>, body: string | null, timeoutMs: number): Promise<PipeResponse> {
   try {
     return await pipeHttp(client, port, method, path, headers, body, timeoutMs);
   } catch (e) {
     const code: string = e instanceof ApiError ? (e as ApiError).code : '';
+    const detail: string = e instanceof Error ? (e as Error).message : '';
     const idempotent: boolean = method === 'GET' || method === 'HEAD';
-    if (idempotent && (code === 'preview-empty' || code === 'preview-incomplete' || code === 'preview-eof')) {
+    if (idempotent && isRetryablePipeError(code, detail)) {
       return await pipeHttp(client, port, method, path, headers, body, timeoutMs);
     }
     throw e as Error;

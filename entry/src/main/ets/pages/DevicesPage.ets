@@ -28,6 +28,7 @@ import {
   listHostSessions, loadHostSession, removeHostSession, saveHostSession, setCurrentHost
 } from '../common/Store';
 import { clearHostCache } from '../common/ChatCache';
+import { OfflineDraftQueue } from '../common/OfflineDrafts';
 import { FontSize, Radius, Size, Space } from '../common/Design';
 import { formatSize, formatTime } from '../common/Util';
 import { EmptyState, InfoBanner, PageHeader, SectionTitle, StatusChip } from '../components/Ui';
@@ -425,6 +426,7 @@ struct DevicesPage {
     }
     const next: HostSession | null = await removeHostSession(this.ctx(), h.instanceId);
     clearHostCache(this.ctx(), h.instanceId);
+    void OfflineDraftQueue.clearHost(this.ctx(), h.instanceId);
     if (!next) {
       router.clear();
       router.replaceUrl({ url: 'pages/PairPage' });
@@ -452,6 +454,7 @@ struct DevicesPage {
     }
     const next: HostSession | null = await removeHostSession(this.ctx(), target.instanceId);
     clearHostCache(this.ctx(), target.instanceId);
+    void OfflineDraftQueue.clearHost(this.ctx(), target.instanceId);
     if (!next) {
       router.clear();
       router.replaceUrl({ url: 'pages/PairPage' });

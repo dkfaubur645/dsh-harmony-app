@@ -8431,6 +8431,42 @@
     {
       "name": "gitpull_failed",
       "value": "Pull failed: {0}"
+    },
+    {
+      "name": "send_failed_saved_as_draft",
+      "value": "Send failed; saved as offline draft and will auto-send when back online"
+    },
+    {
+      "name": "retry_needs_reattach_images",
+      "value": "The original images are no longer on this device. Please re-select them and send again"
+    },
+    {
+      "name": "draft_pending_auto",
+      "value": "{0} queued. Retrying when online."
+    },
+    {
+      "name": "draft_pending_manual",
+      "value": "{0} pending. Retry manually."
+    },
+    {
+      "name": "draft_unassigned_hint",
+      "value": "Unassigned drafts won't be sent automatically"
+    },
+    {
+      "name": "draft_old_check_host",
+      "value": "Old draft · Check host"
+    },
+    {
+      "name": "draft_attempts",
+      "value": "{0} attempt(s)"
+    },
+    {
+      "name": "draft_copy_to_input",
+      "value": "Copy to input"
+    },
+    {
+      "name": "draft_sent_count",
+      "value": "Sent {0} queued message(s)"
     }
   ]
 }
