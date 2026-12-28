@@ -247,6 +247,7 @@ struct ChatPage {
       return;
     }
     this.hostId = session.instanceId;
+    const sid: string = this.sessionId;
     this.draftTarget = { instanceId: session.instanceId, sessionId: sid };
     this.drafts = await OfflineDraftQueue.open(ctx);
     this.refreshDrafts();
@@ -255,7 +256,6 @@ struct ChatPage {
       void saveHostSession(ctx, s);
     });
     this.client = client;
-    const sid: string = this.sessionId;
     setAttachmentFetcher((sessionId: string, attachmentId: string): Promise<AttachmentData> => {
       return client.getAttachment(sessionId, attachmentId);
     });
