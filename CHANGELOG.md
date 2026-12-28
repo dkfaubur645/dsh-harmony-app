@@ -2,6 +2,8 @@
 
 ## 1.1.4（2026-12-28，versionCode 1000014，对齐安卓 v1.1.18）
 
+- **AGC 1.1.2 审核修复（隐私弹窗）**：移除 `pages/Index.ets` 自建隐私声明弹窗与启动同意门，改由 AGC 平台标准化托管隐私声明弹窗统一呈现，消除首次启动出现两个隐私弹窗的问题；`common/Privacy.ets` 保留政策链接与历史同意状态，关于页隐私政策入口不变。
+
 - 新增 `common/ChatSend.ets`（不可变发送快照、失败分类、快照合并、Companion 断连分类）与 `common/OfflineDrafts.ets`（按电脑/会话隔离的持久化离线草稿队列），`Models.ets` 增加 `localBlocks` / `localSelection` / `canQueue`，`ApiClient.ets` 增加 `sendBlocks`。
 - `ChatPage.ets`：首发与重试共用同一 `clientMessageId` 与内容块；纯文本网络失败自动入离线草稿，联网/流恢复后按序重发；顶部草稿横幅支持手动重试、展开、删除与旧草稿复制到输入框；`reloadFull` 改为 `reconcileSnapshot`；图片重试缺原图时提示重新选图。
 - `PreviewPipe.ets`：`pipeHttpRetry` 改用 `isRetryablePipeError`（覆盖 Windows 本地化 ECONNABORTED，不重试鉴权/连接被拒）。

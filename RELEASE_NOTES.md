@@ -8,7 +8,8 @@
 - 新增离线草稿队列：仅纯文本网络失败自动排队，按电脑、会话隔离，联网后按序自动重发；宿主拒绝后只允许手动重试；无电脑信息的旧草稿不会自动发送；解绑电脑时清空该电脑草稿。
 - 快照重拉保留未确认的本地消息行，避免待重试图文行被冲掉。
 - Companion 冷启动时连接中断的可重试分类补齐 Windows 本地化报错，不误重试鉴权失败或连接被拒。
-- 版本同步至 1.1.4 / 1000014；中英文文案与静态检查脚本同步更新。（源码修复，尚未在华为开发者平台构建/提交）
+- 版本同步至 1.1.4 / 1000014；中英文文案与静态检查脚本同步更新。
+- 移除应用内自建首次启动隐私弹窗，统一由 AGC 平台托管隐私声明弹窗呈现，避免重复弹窗（AGC 1.1.2 审核驳回项）；关于页隐私政策入口不变。（源码修复，尚未在华为开发者平台构建/提交）
 
 **English**
 
@@ -16,7 +17,8 @@
 - New offline draft queue: only text-only network failures are queued automatically, scoped to host and session, replayed in order when back online; host rejections require manual retry; legacy drafts without host info are never auto-sent; unpairing a host clears its drafts.
 - Snapshot reload preserves unconfirmed local rows so pending image retries are not lost.
 - Companion cold-start retry classification now covers localized Windows connection aborts without retrying auth failures or refused connections.
-- Version bumped to 1.1.4 / 1000014, with zh/en strings and static checks updated. (Source fix; not yet built or submitted on Huawei Developer platform.)
+- Version bumped to 1.1.4 / 1000014, with zh/en strings and static checks updated.
+- Removes the app's own first-launch privacy dialog so the AGC platform-hosted privacy notice is shown only once (AGC 1.1.2 review finding). The About-page privacy policy link is unchanged. (Source fix; not yet built or submitted on Huawei Developer platform.)
 
 ## 1.1.3（versionCode 1000013，2026-12-24）
 

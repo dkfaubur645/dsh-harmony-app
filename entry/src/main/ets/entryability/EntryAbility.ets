@@ -118,8 +118,8 @@ export default class EntryAbility extends UIAbility {
   }
 
   private loadIndex(windowStage: window.WindowStage): void {
-    // 一律先落首页过隐私同意门（1.1.2）：分享暂存文字由 Index 同意后
-    // 转划词页承接，未同意前不进任何功能页、不申请敏感权限。
+    // 一律先落启动分发页（1.1.4 起隐私同意由 AGC 平台标准化托管隐私声明弹窗统一呈现，
+    // 不再走应用内自建弹窗）；分享暂存文字由 Index 转划词页承接。
     const startPage: string = 'pages/Index';
     this.shareLaunch = false;
     windowStage.loadContent(startPage, (err) => {

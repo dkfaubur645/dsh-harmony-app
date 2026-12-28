@@ -1,11 +1,9 @@
 /**
- * 隐私政策同意状态（1.1.2）。
+ * 隐私政策链接与历史同意状态记录（1.1.4 起不再弹出自建隐私弹窗）。
  *
- * 首次启动（或政策版本升级）时，Index 先展示隐私要点弹窗；同意前不进入
- * 配对/会话页、不申请相机/麦克风/生物识别等敏感权限，ApprovalHub 也不
- * 联网轮询、不生成设备身份。同意状态以「政策版本:时间戳」持久化在本机
- * preferences（Store 的 setting_ 前缀），政策大改时升 PRIVACY_POLICY_VERSION
- * 即可重新征求同意。完整政策见 docs/privacy-policy.md（中英，与安卓共用口径）。
+ * 首次启动的隐私同意由 AGC 平台标准化托管隐私声明服务统一呈现，避免与
+ * 应用内自建弹窗叠加出现两个隐私弹窗（1.1.2 上架审核驳回项）。完整政策见
+ * docs/privacy-policy.md（中英，与安卓共用口径），关于页保留查看入口。
  */
 import common from '@ohos.app.ability.common';
 import { getSetting, putSetting } from './Store';
