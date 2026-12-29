@@ -493,6 +493,10 @@ struct ServerBrowserPage {
             void this.addMcp();
           })
         }
+        // 1.2.0（对齐安卓 1.1.15）：控制台 / 网络 / Cookie / 执行 JS（经 dsh-mobile-devtools 扩展）
+        Text(T('bd_entry')).fontSize(FontSize.SECTION).fontColor($r('app.color.accent')).onClick(() => {
+          router.pushUrl({ url: 'pages/BrowserDevPage' });
+        })
         Text(T('how_the_agent_uses_it')).fontSize(FontSize.SECTION).fontColor($r('app.color.accent')).onClick(() => {
           this.panel = 'usage';
         })

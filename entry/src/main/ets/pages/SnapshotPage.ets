@@ -26,6 +26,8 @@ import { FontSize, MONO_FONT, Radius, Size, Space } from '../common/Design';
 import { DiffView } from '../components/DiffView';
 import { NavDrawerOverlay, NavMenuButton } from '../components/NavDrawer';
 import { T, TF } from '../common/I18n';
+import { DevtoolsApi, devtoolsInstall, isSnapshotOnly401, snapshotCallVia } from '../common/Devtools';
+import { CmdBox } from '../components/Ui';
 
 interface SnapshotRouteParams {
   workspaceId?: string;
@@ -70,9 +72,16 @@ function statusLabel(s: string): string {
   return T('snap_status_modified');
 }
 
-/** 老宿主无快照接口：404 且不是业务码（NOT_FOUND 是快照已被清理，不是版本问题）。 */
+/**
+ * 宿主没有任何快照接口：移动插件没打快照补丁（404）且回落的 devtools 扩展也没装（service-unknown）。
+ * NOT_FOUND 是快照已被清理，不是版本问题。
+ */
 function isOldHost(e: Object): boolean {
-  return e instanceof ApiError && e.httpStatus === 404 && e.code !== 'NOT_FOUND' && e.code !== 'NOT_A_REPO';
+  if (!(e instanceof ApiError)) {
+    return false;
+  }
+  const a: ApiError = e as ApiError;
+  return a.code === 'service-unknown' || (a.httpStatus === 404 && a.code !== 'NOT_FOUND' && a.code !== 'NOT_A_REPO');
 }
 
 @Entry
@@ -101,6 +110,7 @@ struct SnapshotPage {
   @State fileTruncated: boolean = false;
   @State fileLoading: boolean = false;
   @State fileError: string = '';
+  @State workspacesOk: boolean = false;
   private client: ApiClient | null = null;
 
   private ctx(): common.UIAbilityContext {
@@ -116,6 +126,7 @@ struct SnapshotPage {
     }
     try {
       this.workspaces = await this.client.getWorkspaces(false);
+      this.workspacesOk = true;
     } catch (e) {
       this.errorText = this.errText(e as Object);
       this.loading = false;
@@ -138,7 +149,11 @@ struct SnapshotPage {
 
   private errText(e: Object): string {
     if (isOldHost(e)) {
-      return T('snap_host_too_old');
+      return T('snap_host_too_old_dev');
+    }
+    // 工作区接口正常、快照单独 401：宿主快照补丁 / 权限被升级覆盖，不是设备凭据失效（安卓 1.1.16）
+    if (isSnapshotOnly401(e, this.workspacesOk)) {
+      return T('snap_401_hint');
     }
     if (e instanceof ApiError) {
       if (e.code === 'NOT_FOUND') {
@@ -163,7 +178,8 @@ struct SnapshotPage {
     const forWs: string = this.workspaceId;
     this.loading = true;
     try {
-      const list: SnapshotList = await this.client.snapshotList(forWs);
+      const list: SnapshotList = await snapshotCallVia<SnapshotList>(this.client as ApiClient, (c: ApiClient) => c.snapshotList(forWs),
+        (dv: DevtoolsApi) => dv.snapshotList(forWs));
       if (forWs !== this.workspaceId) {
         return;
       }
@@ -208,8 +224,11 @@ struct SnapshotPage {
       return;
     }
     this.busy = true;
+    const ws: string = this.workspaceId;
+    const label: string = this.label;
     try {
-      const snap: SnapshotItem = await this.client.snapshotCreate(this.workspaceId, this.label);
+      const snap: SnapshotItem = await snapshotCallVia<SnapshotItem>(this.client as ApiClient, (c: ApiClient) => c.snapshotCreate(ws, label),
+        (dv: DevtoolsApi) => dv.snapshotCreate(ws, label));
       this.label = '';
       promptAction.showToast({ message: TF('snap_created', snap.id) });
       await this.loadSnapshots();
@@ -228,8 +247,10 @@ struct SnapshotPage {
     const before: boolean = this.autoSnapshot;
     this.autoSnapshot = on;
     this.busy = true;
+    const ws: string = this.workspaceId;
     try {
-      const cfg: SnapshotConfig = await this.client.snapshotConfig(this.workspaceId, on, null);
+      const cfg: SnapshotConfig = await snapshotCallVia<SnapshotConfig>(this.client as ApiClient, (c: ApiClient) => c.snapshotConfig(ws, on, null),
+        (dv: DevtoolsApi) => dv.snapshotConfig(ws, on, null));
       this.autoSnapshot = cfg.autoSnapshot;
       this.retentionText = String(cfg.retention);
       promptAction.showToast({ message: T('snap_config_saved') });
@@ -252,8 +273,10 @@ struct SnapshotPage {
       return;
     }
     this.busy = true;
+    const ws: string = this.workspaceId;
     try {
-      const cfg: SnapshotConfig = await this.client.snapshotConfig(this.workspaceId, null, n);
+      const cfg: SnapshotConfig = await snapshotCallVia<SnapshotConfig>(this.client as ApiClient, (c: ApiClient) => c.snapshotConfig(ws, null, n),
+        (dv: DevtoolsApi) => dv.snapshotConfig(ws, null, n));
       this.autoSnapshot = cfg.autoSnapshot;
       this.retentionText = String(cfg.retention);
       promptAction.showToast({ message: T('snap_config_saved') });
@@ -289,8 +312,10 @@ struct SnapshotPage {
       return;
     }
     this.busy = true;
+    const ws: string = this.workspaceId;
     try {
-      const r: SnapshotRestoreResult = await this.client.snapshotRestore(this.workspaceId, snap.id);
+      const r: SnapshotRestoreResult = await snapshotCallVia<SnapshotRestoreResult>(this.client as ApiClient, (c: ApiClient) => c.snapshotRestore(ws, snap.id),
+        (dv: DevtoolsApi) => dv.snapshotRestore(ws, snap.id));
       promptAction.showToast({
         message: TF('snap_restored', r.restored.id, r.preRestore.id)
       });
@@ -314,8 +339,10 @@ struct SnapshotPage {
     this.diffError = '';
     this.view = VIEW_DIFF;
     this.diffLoading = true;
+    const ws: string = this.workspaceId;
     try {
-      const d: SnapshotDiff = await this.client.snapshotDiff(this.workspaceId, snap.id, '');
+      const d: SnapshotDiff = await snapshotCallVia<SnapshotDiff>(this.client as ApiClient, (c: ApiClient) => c.snapshotDiff(ws, snap.id, ''),
+        (dv: DevtoolsApi) => dv.snapshotDiff(ws, snap.id, ''));
       if (this.diffSnap !== null && this.diffSnap.id === snap.id) {
         this.diffFiles = d.files;
       }
@@ -338,8 +365,10 @@ struct SnapshotPage {
     this.fileError = '';
     this.view = VIEW_FILE;
     this.fileLoading = true;
+    const ws: string = this.workspaceId;
     try {
-      const d: SnapshotDiff = await this.client.snapshotDiff(this.workspaceId, snapId, f.path);
+      const d: SnapshotDiff = await snapshotCallVia<SnapshotDiff>(this.client as ApiClient, (c: ApiClient) => c.snapshotDiff(ws, snapId, f.path),
+        (dv: DevtoolsApi) => dv.snapshotDiff(ws, snapId, f.path));
       if (this.filePath === f.path) {
         this.fileDiff = d.diff;
         this.fileTruncated = d.truncated;
@@ -549,7 +578,7 @@ struct SnapshotPage {
             .margin({ top: 32 })
         }
         if (this.hostTooOld) {
-          Text(T('snap_host_too_old'))
+          Text(T('snap_host_too_old_dev'))
             .fontSize(FontSize.ROW)
             .fontColor($r('app.color.text_secondary'))
             .width('100%')
@@ -557,6 +586,7 @@ struct SnapshotPage {
             .backgroundColor($r('app.color.bg_subtle'))
             .borderRadius(Radius.ROW)
             .margin({ top: Space.M })
+          CmdBox({ cmd: devtoolsInstall('web') })
         } else if (this.workspaceId) {
           this.settingsCard()
           this.createRow()

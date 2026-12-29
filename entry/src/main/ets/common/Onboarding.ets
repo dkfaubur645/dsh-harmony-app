@@ -66,3 +66,14 @@ export function guideCompanionInstall(github: boolean): string {
 export function guideChannelsInstall(): string {
   return MC_INSTALL_COMMAND;
 }
+
+/** 设置键：首启语言选择页选过 = '1'（1.2.0，对齐安卓 1.1.14 L.langChosen）。 */
+export const SETTING_LANG_CHOSEN: string = 'lang_chosen';
+
+/**
+ * 首启语言选择页：没有已配对的电脑、没有待处理的分享 / 配对、且从没选过语言时显示，在新手引导之前。
+ * 老用户存过界面语言（langSetting 非空）视为选过，不再弹。
+ */
+export function langPickerShouldShow(pairedHosts: number, langSetting: string, chosenFlag: string): boolean {
+  return pairedHosts === 0 && !langSetting && chosenFlag !== '1';
+}

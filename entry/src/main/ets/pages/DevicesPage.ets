@@ -34,6 +34,7 @@ import { formatSize, formatTime } from '../common/Util';
 import { EmptyState, InfoBanner, PageHeader, SectionTitle, StatusChip } from '../components/Ui';
 import { T, TF } from '../common/I18n';
 import { NavDrawerOverlay } from '../components/NavDrawer';
+import { isAllowedHostUrl } from '../common/Cleartext';
 
 interface KvRow {
   key: string;
@@ -307,7 +308,8 @@ struct DevicesPage {
     while (url.endsWith('/')) {
       url = url.substring(0, url.length - 1);
     }
-    if (!url.startsWith('http')) {
+    // 1.2.0 明文策略：手动线路属于配对主机候选，协议须 http(s)、地址不带账号密码
+    if (!url.startsWith('http') || !isAllowedHostUrl(url, true)) {
       promptAction.showToast({ message: T('dv_invalid_route') });
       return;
     }

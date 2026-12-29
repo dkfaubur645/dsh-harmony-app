@@ -7,6 +7,7 @@
  *  4 可选：服务器扩展包 DSH Mobile Companion 与消息通道插件（安装命令折叠）
  * 入口：首次启动（未配对且没看过）由 Index 分发进来；设置 → 关于、关于页、配对页可重看。
  */
+import { DEVTOOLS_NAME, devtoolsInstall } from '../common/Devtools';
 import router from '@ohos.router';
 import common from '@ohos.app.ability.common';
 import { putSetting } from '../common/Store';
@@ -43,6 +44,7 @@ struct WelcomeGuidePage {
   @State startOpen: boolean = false;
   @State companionOpen: boolean = false;
   @State channelsOpen: boolean = false;
+  @State devtoolsOpen: boolean = false;
 
   private ctx(): common.UIAbilityContext {
     return getContext(this) as common.UIAbilityContext;
@@ -356,6 +358,22 @@ struct WelcomeGuidePage {
         if (this.channelsOpen) {
           CmdBox({ cmd: guideChannelsInstall() })
           this.label(T('wg_ch_restart'))
+        }
+        // 1.2.0（对齐安卓 1.1.14 / 1.1.18）：独立扩展 dsh-mobile-devtools（快照与拉取、数据库、代码搜索等）
+        SectionTitle({ text: TF('wg_devtools', DEVTOOLS_NAME) })
+        this.card([
+          new GuideItem('⟲', T('wg_dt_snap'), T('wg_dt_snap_d')),
+          new GuideItem('⇅', T('wg_dt_git'), T('wg_dt_git_d')),
+          new GuideItem('⚙', T('wg_dt_more'), T('wg_dt_more_d')),
+          new GuideItem('✚', T('wg_dt_standalone'), T('wg_dt_standalone_d'))
+        ])
+        this.fold(T('wg_install_cmd'), this.devtoolsOpen, () => {
+          this.devtoolsOpen = !this.devtoolsOpen;
+        })
+        if (this.devtoolsOpen) {
+          this.label(T('wg_dt_put_tgz'))
+          CmdBox({ cmd: devtoolsInstall('web') })
+          this.label(TF('wg_dt_bundles', DEVTOOLS_NAME))
         }
         Row().height(Space.M)
         InfoBanner({ text: T('wg_ready'), tone: 'ok' })

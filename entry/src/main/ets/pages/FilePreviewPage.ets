@@ -29,6 +29,26 @@ import { T, TF } from '../common/I18n';
 interface PreviewParams {
   path: string;
   sessionId?: string;
+  /** 1.2.0：代码搜索结果定位到第几行（1 起；0 / 缺省 = 不定位）。 */
+  line?: number;
+}
+
+/** 定位行附近的几行（带行号），给顶部「定位第 N 行」条用。 */
+function lineSnippet(text: string, line: number): string {
+  if (line <= 0) {
+    return '';
+  }
+  const lines: string[] = text.split('\n');
+  if (line > lines.length) {
+    return '';
+  }
+  const from: number = Math.max(1, line - 2);
+  const to: number = Math.min(lines.length, line + 2);
+  const out: string[] = [];
+  for (let i = from; i <= to; i++) {
+    out.push((i === line ? '▶ ' : '  ') + i + '  ' + lines[i - 1].substring(0, 200));
+  }
+  return out.join('\n');
 }
 
 const TEXT_MAX_BYTES: number = 1024 * 1024;
@@ -104,6 +124,8 @@ struct FilePreviewPage {
   @State showSource: boolean = false;
   @State imageScale: number = 1;
   private lastScale: number = 1;
+  @State jumpLine: number = 0;
+  @State snippet: string = '';
   private sessionId: string = '';
   private client: ApiClient | null = null;
 
@@ -115,6 +137,7 @@ struct FilePreviewPage {
     const params = router.getParams() as PreviewParams;
     this.path = params.path;
     this.sessionId = params.sessionId ? params.sessionId : '';
+    this.jumpLine = typeof params.line === 'number' ? params.line as number : 0;
     const ctx = this.ctx();
     const session: HostSession | null = await loadHostSession(ctx);
     if (!session) {
@@ -159,6 +182,10 @@ struct FilePreviewPage {
           this.truncated = true;
         }
         this.kind = MARKDOWN_EXTS.indexOf(ext) >= 0 ? KIND_MARKDOWN : KIND_TEXT;
+        this.snippet = lineSnippet(decoded, this.jumpLine);
+        if (this.jumpLine > 0 && this.kind === KIND_MARKDOWN) {
+          this.showSource = true;
+        }
       }
     } catch (e) {
       if (e instanceof ApiError) {
@@ -240,6 +267,26 @@ struct FilePreviewPage {
         .ellipsisMode(EllipsisMode.START)
         .width('100%')
         .padding({ left: Space.PAGE, right: Space.PAGE, bottom: Space.S })
+
+      if (!this.loading && this.snippet) {
+        Column() {
+          Text(TF('fp_jump_line', this.jumpLine))
+            .fontSize(FontSize.CAPTION)
+            .fontColor($r('app.color.accent'))
+          Text(this.snippet)
+            .fontSize(FontSize.CAPTION)
+            .fontFamily('HarmonyOS Sans Mono, monospace')
+            .fontColor($r('app.color.text_primary'))
+            .copyOption(CopyOptions.LocalDevice)
+            .margin({ top: Space.XS })
+        }
+        .alignItems(HorizontalAlign.Start)
+        .width('100%')
+        .padding(Space.S)
+        .backgroundColor($r('app.color.accent_surface'))
+        .borderRadius(Radius.CONTROL)
+        .margin({ left: Space.PAGE, right: Space.PAGE, bottom: Space.S })
+      }
 
       if (this.loading) {
         Column() {

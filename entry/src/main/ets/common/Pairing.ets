@@ -14,6 +14,7 @@
  * legacy-pairing-retired 拒绝。所以本客户端的手动入口是「粘贴邀请原文」
  * （电脑面板/终端能复制出同一串 dshpair:// 文本），与扫码共用同一条解析路径。
  */
+import { isAllowedHostUrl } from './Cleartext';
 import http from '@ohos.net.http';
 import { ApiError, CandidateKind, ConnectCandidate, HostSession, PairInvite, PairResultPlain } from './Models';
 import { b64Decode, b64Encode, b64urlDecode, utf8Decode, utf8Encode } from './Bytes';
@@ -108,6 +109,11 @@ export function candidatesOf(invite: PairInvite): ConnectCandidate[] {
       return;
     }
     seen.add(u);
+    // 1.2.0 明文策略：二维码里的候选是用户扫码确认的配对主机，明文放行；
+    // 但协议不是 http(s) 或地址带账号密码的候选一律丢弃（对齐安卓 1.1.11）。
+    if (!isAllowedHostUrl(u, true)) {
+      return;
+    }
     out.push({ url: u, kind: kind });
   };
   if (Array.isArray(invite.lanUrls)) {
@@ -253,6 +259,10 @@ export async function pairWithInvite(invite: PairInvite, deviceKey: string, keyI
     if (Array.isArray(plain.lanUrls)) {
       for (const u of plain.lanUrls) {
         const url: string = u.replace(/\/+$/, '');
+        // 宿主回包补的局域网地址按非配对候选校验：明文只放私网 / 本机，防宿主注入公网明文线路
+        if (!isAllowedHostUrl(url, false)) {
+          continue;
+        }
         if (!merged.some((c: ConnectCandidate) => c.url === url)) {
           merged.push({ url: url, kind: 'lan' });
         }

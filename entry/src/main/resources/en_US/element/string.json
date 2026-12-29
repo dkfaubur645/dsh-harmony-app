@@ -8551,6 +8551,1414 @@
     {
       "name": "cw_waited_prefix",
       "value": "Tried to wake it and retried {0} times. "
+    },
+    {
+      "name": "git_err_dirty",
+      "value": "The working tree has uncommitted changes, so pull stopped (your changes won't be overwritten): commit or stash first, then pull."
+    },
+    {
+      "name": "git_err_no_upstream",
+      "value": "This branch has no upstream yet: push once from the computer to set up tracking, or set an upstream for the branch."
+    },
+    {
+      "name": "git_err_diverged",
+      "value": "Local and remote have diverged, so pull stopped (no automatic merge): merge or rebase on the computer, then retry."
+    },
+    {
+      "name": "git_err_auth_failed",
+      "value": "Remote authentication failed: the computer has no usable remote credential (SSH key or token); set it up on the computer, then retry."
+    },
+    {
+      "name": "git_err_detached",
+      "value": "Not on any branch (detached HEAD): switch back to a branch on the computer, then retry."
+    },
+    {
+      "name": "git_err_remote_unavailable",
+      "value": "Can't reach the remote repository: check the computer's network and remote URL, then retry."
+    },
+    {
+      "name": "git_err_non_fast_forward",
+      "value": "The remote has commits you haven't pulled yet, so the push was refused (no force-push, no automatic merge): pull first, sort it out, then push again."
+    },
+    {
+      "name": "git_err_push_rejected",
+      "value": "The remote refused this push (protected branch or a remote hook): check the remote's rules on the computer."
+    },
+    {
+      "name": "dev_browser_unavailable",
+      "value": "The devtools extension can't reach the server browser's debugging port: it defaults to 127.0.0.1:9223, while the server browser (Companion / server-browser) uses 9222. Set DSH_BROWSER_CDP=http://127.0.0.1:9222 on the computer, restart DSH, then refresh here."
+    },
+    {
+      "name": "cleartext_skipped",
+      "value": "{0}: address not allowed, skipped"
+    },
+    {
+      "name": "gitpull_no_devtools",
+      "value": "The host has no pull endpoint: the mobile plugin on the computer lacks the Git pull patch and dsh-mobile-devtools isn't installed. Install the extension and restart DSH, then retry (install command on guide screen 4 or the Snapshots page)."
+    },
+    {
+      "name": "snap_host_too_old_dev",
+      "value": "The host has no snapshot endpoints: the mobile plugin on the computer lacks the snapshot patch and dsh-mobile-devtools isn't installed. Install the extension (command below), restart DSH, then come back."
+    },
+    {
+      "name": "snap_401_hint",
+      "value": "Workspaces load fine but only the snapshot endpoints return 401: most likely an upgrade of the mobile plugin on the computer overwrote the snapshot patch or permissions. This phone's credential is fine — no need to re-pair. Re-apply the patch or install dsh-mobile-devtools, then restart DSH."
+    },
+    {
+      "name": "push_blocked_detached",
+      "value": "Not on any branch (detached HEAD), so pushing isn't possible: switch back to a branch on the computer."
+    },
+    {
+      "name": "push_blocked_no_upstream",
+      "value": "Branch {0} has no upstream yet: push once from the computer to set up tracking."
+    },
+    {
+      "name": "push_preview_head",
+      "value": "Push branch {0} to {1}?\nAhead by {2} commit(s)"
+    },
+    {
+      "name": "push_preview_behind",
+      "value": "Behind the remote by {0} commit(s): the push will be refused — pull first"
+    },
+    {
+      "name": "push_preview_dirty",
+      "value": "Note: {0} uncommitted change(s) will not be pushed"
+    },
+    {
+      "name": "push_preview_never_force",
+      "value": "Never force-pushes, never auto-merges."
+    },
+    {
+      "name": "push_nothing",
+      "value": "Nothing to push, already up to date ({0})"
+    },
+    {
+      "name": "push_done_n",
+      "value": "Pushed {0} commit(s) ({1} → {2})"
+    },
+    {
+      "name": "push_done_branch",
+      "value": "Pushed {0}"
+    },
+    {
+      "name": "dur_s",
+      "value": "{0}s"
+    },
+    {
+      "name": "dur_ms",
+      "value": "{0}m {1}s"
+    },
+    {
+      "name": "dur_hm",
+      "value": "{0}h {1}m"
+    },
+    {
+      "name": "dev_st_running",
+      "value": "Running"
+    },
+    {
+      "name": "dev_st_queued",
+      "value": "Queued"
+    },
+    {
+      "name": "dev_st_done",
+      "value": "Done"
+    },
+    {
+      "name": "dev_st_failed",
+      "value": "Failed"
+    },
+    {
+      "name": "dev_st_stopped",
+      "value": "Stopped"
+    },
+    {
+      "name": "dev_st_unknown",
+      "value": "Unknown"
+    },
+    {
+      "name": "dep_unknown_eco",
+      "value": "Unknown ecosystem"
+    },
+    {
+      "name": "build_check",
+      "value": "Check"
+    },
+    {
+      "name": "db_err_name",
+      "value": "Enter a connection name first"
+    },
+    {
+      "name": "db_err_path",
+      "value": "Enter the SQLite file path first"
+    },
+    {
+      "name": "db_err_host",
+      "value": "Enter the host first"
+    },
+    {
+      "name": "db_err_database",
+      "value": "Enter the database name first"
+    },
+    {
+      "name": "db_err_port",
+      "value": "Port must be an integer from 1 to 65535"
+    },
+    {
+      "name": "et_midnight",
+      "value": "Midnight"
+    },
+    {
+      "name": "et_dracula",
+      "value": "Dracula"
+    },
+    {
+      "name": "et_solarized_light",
+      "value": "Solarized Light"
+    },
+    {
+      "name": "et_paper",
+      "value": "Paper"
+    },
+    {
+      "name": "nav_database",
+      "value": "Database"
+    },
+    {
+      "name": "nav_code_search",
+      "value": "Code search"
+    },
+    {
+      "name": "nav_project",
+      "value": "Project"
+    },
+    {
+      "name": "nav_deps",
+      "value": "Dependencies"
+    },
+    {
+      "name": "nav_project_memory",
+      "value": "Project memory"
+    },
+    {
+      "name": "nav_subagent_tasks",
+      "value": "Subagent tasks"
+    },
+    {
+      "name": "nav_build",
+      "value": "Remote build"
+    },
+    {
+      "name": "nav_local_files",
+      "value": "Local files"
+    },
+    {
+      "name": "nav_local_code",
+      "value": "Local code"
+    },
+    {
+      "name": "nav_gitee",
+      "value": "Gitee"
+    },
+    {
+      "name": "nav_ssh_keys",
+      "value": "SSH keys"
+    },
+    {
+      "name": "nav_glyph_nav_database",
+      "value": "D"
+    },
+    {
+      "name": "nav_glyph_nav_code_search",
+      "value": "S"
+    },
+    {
+      "name": "nav_glyph_nav_project",
+      "value": "P"
+    },
+    {
+      "name": "nav_glyph_nav_deps",
+      "value": "D"
+    },
+    {
+      "name": "nav_glyph_nav_project_memory",
+      "value": "M"
+    },
+    {
+      "name": "nav_glyph_nav_subagent_tasks",
+      "value": "T"
+    },
+    {
+      "name": "nav_glyph_nav_build",
+      "value": "B"
+    },
+    {
+      "name": "nav_glyph_nav_local_files",
+      "value": "L"
+    },
+    {
+      "name": "nav_glyph_nav_local_code",
+      "value": "C"
+    },
+    {
+      "name": "nav_glyph_nav_ssh_keys",
+      "value": "K"
+    },
+    {
+      "name": "dev_missing_title",
+      "value": "Devtools extension not installed on host"
+    },
+    {
+      "name": "dev_missing_text",
+      "value": "This DSH doesn't have dsh-mobile-devtools yet (or DSH hasn't restarted since installing it), so Database / Code search / Browser tools / Project / Dependencies / Memory / Build / Gitee / SSH keys are unavailable for now; everything else still works. Install the extension into the profile DSH actually runs, restart DSH on the computer, then come back and retry."
+    },
+    {
+      "name": "dev_missing_bundles",
+      "value": "Put the tgz in ~/.dsh/packages/ on the computer first; afterwards make sure dsh-mobile-devtools is listed in dsh.profile.bundles in ~/.dsh/profiles/web/package.json, then restart DSH. The one-line script can do this with --with-devtools (Windows: -WithDevtools)."
+    },
+    {
+      "name": "dev_check_again",
+      "value": "Installed — check again"
+    },
+    {
+      "name": "dev_no_log",
+      "value": "(no log yet)"
+    },
+    {
+      "name": "dev_no_workspace",
+      "value": "No workspaces yet: add a project folder under Workspaces & files first"
+    },
+    {
+      "name": "dev_via_devtools",
+      "value": "via the dsh-mobile-devtools extension"
+    },
+    {
+      "name": "dev_exit_code",
+      "value": "Exit code {0}"
+    },
+    {
+      "name": "db_connections",
+      "value": "Connections ({0})"
+    },
+    {
+      "name": "db_new_conn",
+      "value": "New database connection"
+    },
+    {
+      "name": "db_new_conn_short",
+      "value": "New"
+    },
+    {
+      "name": "db_conn_name",
+      "value": "Connection name"
+    },
+    {
+      "name": "db_conn_name_ph",
+      "value": "e.g. local ledger / prod (read-only)"
+    },
+    {
+      "name": "db_type",
+      "value": "Type"
+    },
+    {
+      "name": "db_sqlite_path",
+      "value": "SQLite file path (on the host)"
+    },
+    {
+      "name": "db_sqlite_hint",
+      "value": "This is an absolute path on the DSH computer and must be inside a registered workspace; the phone never reads the file directly."
+    },
+    {
+      "name": "db_host",
+      "value": "Host"
+    },
+    {
+      "name": "db_port",
+      "value": "Port"
+    },
+    {
+      "name": "db_database",
+      "value": "Database"
+    },
+    {
+      "name": "db_user",
+      "value": "User"
+    },
+    {
+      "name": "db_cred_ref",
+      "value": "Credential reference (credentialRef)"
+    },
+    {
+      "name": "db_cred_hint",
+      "value": "Don't enter the password on the phone or paste it in chat: store it in the host credential vault first (under a reference name), then enter only that reference here — the host fetches the password itself when connecting."
+    },
+    {
+      "name": "db_added",
+      "value": "Connection added"
+    },
+    {
+      "name": "db_delete_title",
+      "value": "Delete this connection?"
+    },
+    {
+      "name": "db_delete_msg",
+      "value": "Only the saved connection config is removed; the database and its data stay untouched."
+    },
+    {
+      "name": "db_deleted",
+      "value": "Connection deleted"
+    },
+    {
+      "name": "db_tables",
+      "value": "Tables"
+    },
+    {
+      "name": "db_loading_tables",
+      "value": "Loading tables…"
+    },
+    {
+      "name": "db_no_tables",
+      "value": "No tables in this connection (or the host returned none)"
+    },
+    {
+      "name": "db_schema_of",
+      "value": "Schema · {0}"
+    },
+    {
+      "name": "db_loading_schema",
+      "value": "Loading schema…"
+    },
+    {
+      "name": "db_no_columns",
+      "value": "The host returned no column info"
+    },
+    {
+      "name": "db_pk",
+      "value": "PK"
+    },
+    {
+      "name": "db_not_null",
+      "value": "NOT NULL"
+    },
+    {
+      "name": "db_sql_query",
+      "value": "SQL query (read-only)"
+    },
+    {
+      "name": "db_row_limit",
+      "value": "Row limit"
+    },
+    {
+      "name": "db_run",
+      "value": "Run"
+    },
+    {
+      "name": "db_export_csv",
+      "value": "Export CSV"
+    },
+    {
+      "name": "db_readonly_hint",
+      "value": "Queries run on the host; only SELECT / WITH / EXPLAIN / SHOW / DESCRIBE are allowed, up to 1000 rows with a 10 s timeout."
+    },
+    {
+      "name": "db_enter_sql",
+      "value": "Enter some SQL first"
+    },
+    {
+      "name": "db_no_csv",
+      "value": "The host returned no CSV content"
+    },
+    {
+      "name": "db_csv_saved",
+      "value": "Saved {0} ({1})"
+    },
+    {
+      "name": "db_result",
+      "value": "Results ({0} rows)"
+    },
+    {
+      "name": "db_result_truncated",
+      "value": "Results ({0} rows, truncated)"
+    },
+    {
+      "name": "db_no_rows",
+      "value": "Done — no rows returned."
+    },
+    {
+      "name": "db_truncated_hint",
+      "value": "The result hit the row limit and is truncated; raise the limit or narrow the SQL."
+    },
+    {
+      "name": "db_empty_title",
+      "value": "No connections yet"
+    },
+    {
+      "name": "db_empty_text",
+      "value": "Tap New in the top right and point it at a SQLite file on the host, or a MySQL / PostgreSQL server. No password goes on the phone — only a credential reference name."
+    },
+    {
+      "name": "cs_pick_ws",
+      "value": "Pick a workspace first"
+    },
+    {
+      "name": "cs_enter_keyword",
+      "value": "Enter a keyword to search for"
+    },
+    {
+      "name": "cs_keyword_ph",
+      "value": "Keyword: function name, error text, config key…"
+    },
+    {
+      "name": "cs_type_ph",
+      "value": "Type kt / ts"
+    },
+    {
+      "name": "cs_dir_ph",
+      "value": "Subfolder (optional)"
+    },
+    {
+      "name": "cs_searching",
+      "value": "Searching…"
+    },
+    {
+      "name": "cs_hint",
+      "value": "Searches file contents in this workspace on the host (folders excluded by .gitignore are usually skipped). Tap a result to open the file at that line."
+    },
+    {
+      "name": "cs_no_workspace",
+      "value": "No workspaces yet: add a project folder under Workspaces & files first, then come back to search code"
+    },
+    {
+      "name": "cs_intro_title",
+      "value": "Search code in the workspace"
+    },
+    {
+      "name": "cs_intro_text",
+      "value": "Pick a workspace, enter a keyword, and tap Search. Results are listed line by line; tap one to jump to that line."
+    },
+    {
+      "name": "cs_no_results",
+      "value": "No results"
+    },
+    {
+      "name": "cs_no_results_text",
+      "value": "No matches for \"{0}\": try another keyword, or loosen the file type / subfolder filters."
+    },
+    {
+      "name": "cs_truncated",
+      "value": "Too many matches — showing the first {0}. Add a file type / subfolder filter, or make the keyword more specific."
+    },
+    {
+      "name": "cs_results",
+      "value": "Results ({0})"
+    },
+    {
+      "name": "fp_jump_line",
+      "value": "Line {0}"
+    },
+    {
+      "name": "pj_info",
+      "value": "Project info"
+    },
+    {
+      "name": "pj_type",
+      "value": "Project type"
+    },
+    {
+      "name": "pj_type_unknown",
+      "value": "The host didn't recognize a type"
+    },
+    {
+      "name": "pj_app_name",
+      "value": "App name"
+    },
+    {
+      "name": "pj_app_name_hint",
+      "value": "The name shown to users"
+    },
+    {
+      "name": "pj_name",
+      "value": "Project name"
+    },
+    {
+      "name": "pj_name_hint",
+      "value": "The name in the manifest"
+    },
+    {
+      "name": "pj_package",
+      "value": "Package name"
+    },
+    {
+      "name": "pj_package_hint",
+      "value": "e.g. com.example.app; changing it affects installs and store listing"
+    },
+    {
+      "name": "pj_version",
+      "value": "Version"
+    },
+    {
+      "name": "pj_version_hint",
+      "value": "The version in the manifest"
+    },
+    {
+      "name": "pj_not_set",
+      "value": "(not set)"
+    },
+    {
+      "name": "pj_edit_hint",
+      "value": "Tap a row to edit; the host takes an automatic snapshot before saving, so a bad edit can be rolled back from Snapshots."
+    },
+    {
+      "name": "pj_ws_path",
+      "value": "Workspace path"
+    },
+    {
+      "name": "pj_editor_theme",
+      "value": "Editor theme"
+    },
+    {
+      "name": "pj_theme_note",
+      "value": "The theme is saved on this phone as your code-preview color preference."
+    },
+    {
+      "name": "pj_theme_set",
+      "value": "Editor theme set to {0}"
+    },
+    {
+      "name": "pj_dark",
+      "value": "Dark"
+    },
+    {
+      "name": "pj_light",
+      "value": "Light"
+    },
+    {
+      "name": "pj_err_empty",
+      "value": "Can't be empty"
+    },
+    {
+      "name": "pj_err_package",
+      "value": "Package names look like com.example.app (dot-separated segments)"
+    },
+    {
+      "name": "pj_package_warn",
+      "value": "Changing the package name affects install-over upgrades and store listing; double-check before saving."
+    },
+    {
+      "name": "pj_snapshot_note",
+      "value": "The host takes an automatic snapshot before saving, so this can be rolled back."
+    },
+    {
+      "name": "pj_saved",
+      "value": "Saved (a pre-edit snapshot was taken automatically)"
+    },
+    {
+      "name": "dep_eco_count",
+      "value": "{0} ({1})"
+    },
+    {
+      "name": "dep_lock_yes",
+      "value": "Lockfile present"
+    },
+    {
+      "name": "dep_lock_no",
+      "value": "No lockfile"
+    },
+    {
+      "name": "dep_verify",
+      "value": "Verify"
+    },
+    {
+      "name": "dep_update",
+      "value": "Update"
+    },
+    {
+      "name": "dep_update_title",
+      "value": "Update {0} dependencies?"
+    },
+    {
+      "name": "dep_update_msg",
+      "value": "This runs the ecosystem's update command on the host; it may change the lockfile and the local dependency folder, and can take a while. Consider taking a snapshot first."
+    },
+    {
+      "name": "dep_eco_empty",
+      "value": "No dependencies under this ecosystem"
+    },
+    {
+      "name": "dep_no_match",
+      "value": "No dependencies match \"{0}\""
+    },
+    {
+      "name": "dep_filter",
+      "value": "Filter by name"
+    },
+    {
+      "name": "dep_none_title",
+      "value": "No dependency manifest"
+    },
+    {
+      "name": "dep_none_text",
+      "value": "The host found no dependency manifest in this workspace (no package.json / build.gradle / oh-package.json5 / requirements.txt etc., or this project type isn't supported yet)."
+    },
+    {
+      "name": "dep_running",
+      "value": "Running \"{0}\" on the host; installs can take a while…"
+    },
+    {
+      "name": "mem_tab_memory",
+      "value": "Memory"
+    },
+    {
+      "name": "mem_tab_skills",
+      "value": "Skills"
+    },
+    {
+      "name": "mem_search_ph",
+      "value": "Search: title / body / tags"
+    },
+    {
+      "name": "mem_new",
+      "value": "New memory"
+    },
+    {
+      "name": "mem_edit",
+      "value": "Edit memory"
+    },
+    {
+      "name": "mem_count",
+      "value": "Memory ({0})"
+    },
+    {
+      "name": "mem_ai_note",
+      "value": "Memories may be written by the agent and can contain AI-generated content; double-check before relying on them."
+    },
+    {
+      "name": "mem_empty",
+      "value": "No project memory for this workspace yet: tap New memory to record conventions, pitfalls and conclusions for future sessions."
+    },
+    {
+      "name": "mem_no_match",
+      "value": "No memory matches \"{0}\"; try another word"
+    },
+    {
+      "name": "mem_untitled",
+      "value": "(untitled)"
+    },
+    {
+      "name": "mem_title_ph",
+      "value": "Title, e.g. Release steps / Known pitfalls"
+    },
+    {
+      "name": "mem_body_ph",
+      "value": "Write conventions, conclusions and pitfalls clearly enough for the next session"
+    },
+    {
+      "name": "mem_tags_ph",
+      "value": "Tags (comma-separated, optional)"
+    },
+    {
+      "name": "mem_err_title",
+      "value": "Enter a title first"
+    },
+    {
+      "name": "mem_err_body",
+      "value": "Enter the body first"
+    },
+    {
+      "name": "mem_saved",
+      "value": "Memory saved"
+    },
+    {
+      "name": "mem_delete_title",
+      "value": "Delete this memory?"
+    },
+    {
+      "name": "mem_delete_msg",
+      "value": "\"{0}\" will be removed from project memory and future sessions won't see it. This can't be undone."
+    },
+    {
+      "name": "mem_deleted",
+      "value": "Memory deleted"
+    },
+    {
+      "name": "mem_skills_count",
+      "value": "Skills ({0}, read-only)"
+    },
+    {
+      "name": "mem_skills_empty",
+      "value": "The host returned no skills: this workspace may have none installed, or the extension isn't wired to the skill list yet."
+    },
+    {
+      "name": "mem_skills_readonly",
+      "value": "Skills are view-only here; add or edit them on the Skills page or in the host's skill management."
+    },
+    {
+      "name": "sat_subtitle",
+      "value": "Host task tree (not session subagents)"
+    },
+    {
+      "name": "sat_intro",
+      "value": "This is the host's aggregated subagent task list (read-only). To continue or interrupt a subagent spawned by a session, use the Subagents page inside that session."
+    },
+    {
+      "name": "sat_empty_title",
+      "value": "No subagent tasks"
+    },
+    {
+      "name": "sat_empty",
+      "value": "The host returned no task data: this workspace may not have run subagent tasks yet, or the extension's task source isn't connected (empty source). This isn't a load failure — refreshing won't invent tasks."
+    },
+    {
+      "name": "sat_empty_with_note",
+      "value": "The host returned no task data right now (see the note above). Refresh after subagent tasks have run."
+    },
+    {
+      "name": "sat_count",
+      "value": "Tasks ({0})"
+    },
+    {
+      "name": "sat_count_running",
+      "value": "Tasks ({0}, auto-refreshing while running)"
+    },
+    {
+      "name": "sat_took",
+      "value": "took {0}"
+    },
+    {
+      "name": "sat_untitled",
+      "value": "(untitled task)"
+    },
+    {
+      "name": "build_kind",
+      "value": "Build kind (auto = host detects)"
+    },
+    {
+      "name": "build_start",
+      "value": "Start build"
+    },
+    {
+      "name": "build_building",
+      "value": "Building…"
+    },
+    {
+      "name": "build_started",
+      "value": "Build started"
+    },
+    {
+      "name": "build_job",
+      "value": "Job {0}"
+    },
+    {
+      "name": "build_none",
+      "value": "No build record for this workspace yet: tap Start build and the log will stream here."
+    },
+    {
+      "name": "build_log",
+      "value": "Build log"
+    },
+    {
+      "name": "build_checks",
+      "value": "Structure checks ({0})"
+    },
+    {
+      "name": "build_artifacts",
+      "value": "Artifacts ({0})"
+    },
+    {
+      "name": "build_no_artifacts_yet",
+      "value": "No artifacts yet…"
+    },
+    {
+      "name": "build_no_artifacts",
+      "value": "This build returned no artifact list; outputs may be in the workspace's output folder — look under Workspaces & files."
+    },
+    {
+      "name": "build_download",
+      "value": "Download"
+    },
+    {
+      "name": "build_path_copied",
+      "value": "Path copied"
+    },
+    {
+      "name": "build_relative_path",
+      "value": "The artifact path is relative and the workspace path is unknown, so the file can't be located: {0}"
+    },
+    {
+      "name": "build_saved",
+      "value": "Saved {0} ({1})"
+    },
+    {
+      "name": "build_saved_truncated",
+      "value": "Saved {0} ({1}, truncated — file too large)"
+    },
+    {
+      "name": "build_download_failed",
+      "value": "Download failed: {0}"
+    },
+    {
+      "name": "gt_subtitle",
+      "value": "Repos / PRs / Issues / Pipelines"
+    },
+    {
+      "name": "gt_not_connected_title",
+      "value": "Gitee isn't connected yet"
+    },
+    {
+      "name": "gt_not_connected",
+      "value": "Go to the Connectors page and connect with a Gitee personal access token (Settings → Security → Personal access tokens; scopes user_info / projects / pull_requests / issues / notes), then come back for repos, PRs and Issues."
+    },
+    {
+      "name": "gt_go_connectors",
+      "value": "Open Connectors"
+    },
+    {
+      "name": "gt_no_repos",
+      "value": "No visible repositories under this account."
+    },
+    {
+      "name": "gt_private",
+      "value": "Private"
+    },
+    {
+      "name": "gt_default_branch",
+      "value": "default {0}"
+    },
+    {
+      "name": "gt_open_issues",
+      "value": "{0} open issues"
+    },
+    {
+      "name": "gt_clone",
+      "value": "Clone to workspace"
+    },
+    {
+      "name": "gt_cloning",
+      "value": "Cloning…"
+    },
+    {
+      "name": "gt_back_repos",
+      "value": "Back to repos"
+    },
+    {
+      "name": "gt_open_web",
+      "value": "Open on Gitee"
+    },
+    {
+      "name": "gt_pipelines",
+      "value": "Pipelines"
+    },
+    {
+      "name": "gt_open",
+      "value": "Open"
+    },
+    {
+      "name": "gt_merged",
+      "value": "Merged"
+    },
+    {
+      "name": "gt_closed",
+      "value": "Closed"
+    },
+    {
+      "name": "gt_all",
+      "value": "All"
+    },
+    {
+      "name": "gt_progressing",
+      "value": "In progress"
+    },
+    {
+      "name": "gt_draft",
+      "value": "draft"
+    },
+    {
+      "name": "gt_no_pulls",
+      "value": "No pull requests match."
+    },
+    {
+      "name": "gt_no_issues",
+      "value": "No issues match."
+    },
+    {
+      "name": "gt_pipes_note",
+      "value": "Pipelines (Gitee Go) have no public OpenAPI, so run status can't be shown here yet (placeholder). Use the button below to see this repo's pipelines and build history on Gitee."
+    },
+    {
+      "name": "gt_pipes_open",
+      "value": "View pipelines on Gitee"
+    },
+    {
+      "name": "gt_on_host",
+      "value": "On the host"
+    },
+    {
+      "name": "gt_clone_done",
+      "value": "Repository directory: {0}\nAdd this directory as a workspace under Workspaces & files to edit, commit and push."
+    },
+    {
+      "name": "gt_copy_path",
+      "value": "Copy path"
+    },
+    {
+      "name": "gt_go_workspaces",
+      "value": "Workspaces"
+    },
+    {
+      "name": "gt_need_key",
+      "value": "Private repo needs an SSH key"
+    },
+    {
+      "name": "gt_need_key_text",
+      "value": "An SSH key was generated on the host. Add this public key on the platform's SSH settings page, then tap Clone again."
+    },
+    {
+      "name": "gt_copy_key",
+      "value": "Copy key"
+    },
+    {
+      "name": "gt_key_copied",
+      "value": "Public key copied"
+    },
+    {
+      "name": "gt_open_ssh",
+      "value": "Open SSH settings"
+    },
+    {
+      "name": "ssh_subtitle",
+      "value": "For cloning / pushing private repos"
+    },
+    {
+      "name": "ssh_intro",
+      "value": "Connector tokens live in the server vault, so private-repo clone/push uses host SSH keys: one per platform, private key never leaves the host. Generate, add the public key on the platform's SSH settings page, then clone and push."
+    },
+    {
+      "name": "ssh_generated",
+      "value": "Generated"
+    },
+    {
+      "name": "ssh_not_generated",
+      "value": "Not generated"
+    },
+    {
+      "name": "ssh_fingerprint",
+      "value": "Fingerprint"
+    },
+    {
+      "name": "ssh_generate",
+      "value": "Generate key"
+    },
+    {
+      "name": "ssh_copy_key",
+      "value": "Copy key"
+    },
+    {
+      "name": "ssh_test",
+      "value": "Test connection"
+    },
+    {
+      "name": "ssh_open_settings",
+      "value": "Open SSH settings"
+    },
+    {
+      "name": "ssh_authorized",
+      "value": "Authorized — clone/push will work"
+    },
+    {
+      "name": "ssh_not_authorized",
+      "value": "Not authorized — add the public key on the platform's SSH settings page, then test again"
+    },
+    {
+      "name": "ssh_clone_github",
+      "value": "Clone a GitHub repo"
+    },
+    {
+      "name": "ssh_clone_github_hint",
+      "value": "GitHub has no repo list page; enter owner / repo here to clone into ~/code/<repo> on the host. Gitee repos clone from the Gitee page list."
+    },
+    {
+      "name": "ssh_cloned_to",
+      "value": "Cloned to {0}. Add it under Workspaces & files."
+    },
+    {
+      "name": "ssh_already_on_host",
+      "value": "Already on the host: {0}"
+    },
+    {
+      "name": "ssh_private_repo",
+      "value": "Private repo: add the GitHub public key above on GitHub's SSH settings page, then clone again."
+    },
+    {
+      "name": "bd_entry",
+      "value": "Dev tools"
+    },
+    {
+      "name": "bd_title",
+      "value": "Browser tools"
+    },
+    {
+      "name": "bd_subtitle",
+      "value": "Acts on the server browser's current page"
+    },
+    {
+      "name": "bd_run_js",
+      "value": "Run"
+    },
+    {
+      "name": "bd_run_js_hint",
+      "value": "Runs one JS expression in the server browser's current page; the result shows below."
+    },
+    {
+      "name": "bd_enter_js",
+      "value": "Enter some JS to run first"
+    },
+    {
+      "name": "bd_eval_no_value",
+      "value": "Done (the host returned no value)"
+    },
+    {
+      "name": "bd_eval_missing",
+      "value": "The devtools extension isn't installed on the host, so JS eval is unavailable: install it and restart DSH, then retry."
+    },
+    {
+      "name": "bd_console",
+      "value": "Console"
+    },
+    {
+      "name": "bd_network",
+      "value": "Network"
+    },
+    {
+      "name": "bd_console_empty",
+      "value": "No console logs yet: open or reload a page in the server browser, or run some JS above (e.g. console.log(1)), then refresh."
+    },
+    {
+      "name": "bd_network_empty",
+      "value": "No network requests recorded yet: open or reload a page in the server browser, then refresh here."
+    },
+    {
+      "name": "bd_cookies_empty",
+      "value": "No cookies for the current page (or the host returned none)."
+    },
+    {
+      "name": "bd_cookie_delete_title",
+      "value": "Delete this cookie?"
+    },
+    {
+      "name": "bd_cookie_delete_msg",
+      "value": "After deleting \"{0}\" ({1}), you may need to sign in to this site again in the server browser."
+    },
+    {
+      "name": "bd_cookie_deleted",
+      "value": "Cookie deleted"
+    },
+    {
+      "name": "lf_root_local",
+      "value": "Local workspace"
+    },
+    {
+      "name": "lf_root_files",
+      "value": "App files"
+    },
+    {
+      "name": "lf_root_cache",
+      "value": "App cache"
+    },
+    {
+      "name": "lf_search_short",
+      "value": "Search"
+    },
+    {
+      "name": "lf_new_file",
+      "value": "New text file"
+    },
+    {
+      "name": "lf_new_dir",
+      "value": "New folder"
+    },
+    {
+      "name": "lf_import",
+      "value": "Import from phone"
+    },
+    {
+      "name": "lf_download",
+      "value": "Download from host"
+    },
+    {
+      "name": "lf_upload",
+      "value": "Upload to host"
+    },
+    {
+      "name": "lf_export",
+      "value": "Export to phone"
+    },
+    {
+      "name": "lf_rename",
+      "value": "Rename"
+    },
+    {
+      "name": "lf_edit_text",
+      "value": "Edit as text"
+    },
+    {
+      "name": "lf_search_here",
+      "value": "Search code in this folder"
+    },
+    {
+      "name": "lf_count",
+      "value": "Files ({0})"
+    },
+    {
+      "name": "lf_empty",
+      "value": "This folder is empty: create a text file, import from the phone, or download a file from the host into it."
+    },
+    {
+      "name": "lf_sandbox_note",
+      "value": "This is the app's own storage (sandbox); files elsewhere on the phone come in and go out via Import from phone / Export to phone using the system file picker."
+    },
+    {
+      "name": "lf_list_failed",
+      "value": "Couldn't read the folder: {0}"
+    },
+    {
+      "name": "lf_too_big",
+      "value": "This file is {0} — too large to edit on the phone; upload it to the host instead."
+    },
+    {
+      "name": "lf_binary",
+      "value": "Binary file — can't open it as text"
+    },
+    {
+      "name": "lf_saved",
+      "value": "Saved"
+    },
+    {
+      "name": "lf_op_failed",
+      "value": "Operation failed: {0}"
+    },
+    {
+      "name": "lf_bad_name",
+      "value": "The name can't be empty or contain / or \\"
+    },
+    {
+      "name": "lf_exists",
+      "value": "A file or folder with that name already exists"
+    },
+    {
+      "name": "lf_name_ph",
+      "value": "Name, e.g. notes.md"
+    },
+    {
+      "name": "lf_delete_title",
+      "value": "Delete?"
+    },
+    {
+      "name": "lf_delete_msg",
+      "value": "Delete \"{0}\"? This can't be undone."
+    },
+    {
+      "name": "lf_delete_dir_msg",
+      "value": "Delete the folder \"{0}\" and everything in it? This can't be undone."
+    },
+    {
+      "name": "lf_imported",
+      "value": "Imported {0}"
+    },
+    {
+      "name": "lf_exported",
+      "value": "Exported {0}"
+    },
+    {
+      "name": "lf_need_pair",
+      "value": "No host paired yet — pair a DSH host first"
+    },
+    {
+      "name": "lf_upload_hint",
+      "value": "Uploads \"{0}\" into the chosen workspace (optional existing subfolder); name clashes get a suffix on the host, nothing is overwritten."
+    },
+    {
+      "name": "lf_subdir_ph",
+      "value": "Subfolder (optional), e.g. docs"
+    },
+    {
+      "name": "lf_uploaded_to",
+      "value": "Uploaded to host: {0}"
+    },
+    {
+      "name": "lf_upload_failed",
+      "value": "Upload failed: {0}"
+    },
+    {
+      "name": "lf_download_hint",
+      "value": "Enter the absolute path of a file on the host (inside a registered workspace); it downloads into the current local folder."
+    },
+    {
+      "name": "lf_downloading",
+      "value": "Downloading {0}…"
+    },
+    {
+      "name": "lf_downloaded",
+      "value": "Downloaded {0} ({1})"
+    },
+    {
+      "name": "lf_downloaded_truncated",
+      "value": "Downloaded {0} ({1}, truncated — file too large)"
+    },
+    {
+      "name": "lf_download_failed",
+      "value": "Download failed: {0}"
+    },
+    {
+      "name": "lc_subtitle",
+      "value": "Search code in folders on this phone"
+    },
+    {
+      "name": "lc_pick_root",
+      "value": "Choose a folder to search"
+    },
+    {
+      "name": "lc_root_note",
+      "value": "Want to search code elsewhere on the phone? Import it under Local files first, then search here."
+    },
+    {
+      "name": "lc_change_root",
+      "value": "Change folder"
+    },
+    {
+      "name": "lc_query_ph",
+      "value": "Keyword (case-insensitive)"
+    },
+    {
+      "name": "lc_scanned",
+      "value": "Scanned {0} files…"
+    },
+    {
+      "name": "lc_intro",
+      "value": "Full-text search: up to {0} files, 1 MB per file, at most {1} results; .git / node_modules and similar folders are skipped. Tap a result for a read-only preview with line numbers."
+    },
+    {
+      "name": "lc_no_results",
+      "value": "\"{0}\" wasn't found in this folder. Only text files (up to 1 MB each) are searched."
+    },
+    {
+      "name": "lc_results",
+      "value": "Results ({0}, scanned {1} files)"
+    },
+    {
+      "name": "lc_results_cut",
+      "value": "Results ({0}, scanned {1} files, limit reached)"
+    },
+    {
+      "name": "lc_lines",
+      "value": "{0} lines"
+    },
+    {
+      "name": "lc_lines_at",
+      "value": "{0} lines · line {1}"
+    },
+    {
+      "name": "lc_preview_cut",
+      "value": "Previewing the first {0} lines only"
+    },
+    {
+      "name": "lc_edit",
+      "value": "Edit"
+    },
+    {
+      "name": "lp_glyph",
+      "value": "文A"
+    },
+    {
+      "name": "lp_title_zh",
+      "value": "选择语言"
+    },
+    {
+      "name": "lp_title_en",
+      "value": "Choose your language"
+    },
+    {
+      "name": "lp_hint",
+      "value": "之后可在「设置 → 语言」里修改\nYou can change this later in Settings → Language"
+    },
+    {
+      "name": "lp_zh",
+      "value": "简体中文"
+    },
+    {
+      "name": "lp_zh_sub",
+      "value": "Chinese (Simplified)"
+    },
+    {
+      "name": "lp_en_sub",
+      "value": "英文"
+    },
+    {
+      "name": "lp_follow_system",
+      "value": "跟随系统 / Follow system"
+    },
+    {
+      "name": "wg_devtools",
+      "value": "Snapshots & Pull and more: {0}"
+    },
+    {
+      "name": "wg_dt_snap",
+      "value": "Workspace snapshots and rollback"
+    },
+    {
+      "name": "wg_dt_snap_d",
+      "value": "Roll back to how the workspace looked before a change: manual snapshots and diffs, and a pre-rollback snapshot is always taken. Snapshots live in a shadow repo on the computer, never touching the workspace's own .git; non-git workspaces work too."
+    },
+    {
+      "name": "wg_dt_git",
+      "value": "Git pull and push"
+    },
+    {
+      "name": "wg_dt_git_d",
+      "value": "Pull new commits from the phone (fast-forward only; conflicts stay on the computer, never auto-merged) and push local commits (never force-push)."
+    },
+    {
+      "name": "wg_dt_more",
+      "value": "Database, code search, build, Gitee, SSH keys"
+    },
+    {
+      "name": "wg_dt_more_d",
+      "value": "Database, Code search, Project, Dependencies, Project memory, Subagent tasks, Remote build, Gitee and SSH keys in the drawer's Work group all rely on it."
+    },
+    {
+      "name": "wg_dt_standalone",
+      "value": "Standalone plugin, safe from mobile-plugin upgrades"
+    },
+    {
+      "name": "wg_dt_standalone_d",
+      "value": "It coexists with the mobile plugin without overwriting it: daily mobile-plugin upgrades only replace that plugin."
+    },
+    {
+      "name": "wg_dt_put_tgz",
+      "value": "Put the plugin package (tgz) in ~/.dsh/packages/ on the computer first, then add it to the profile:"
+    },
+    {
+      "name": "wg_dt_bundles",
+      "value": "Then make sure {0} is listed in dsh.profile.bundles in ~/.dsh/profiles/web/package.json (sitting in node_modules without that entry is never loaded), and restart DSH. The one-line script can do this with --with-devtools (Windows: -WithDevtools)."
+    },
+    {
+      "name": "cn_gitee_too_old",
+      "value": "The host Companion is too old and has no Gitee connector: update the Companion on the server, then refresh"
+    },
+    {
+      "name": "cn_update_companion",
+      "value": "Update Companion"
+    },
+    {
+      "name": "cn_gitee_token_hint",
+      "value": "Create a personal access token at Gitee → Settings → Security → Personal access tokens, with scopes user_info, projects, pull_requests, issues and notes (enough for read-only browsing). The token is shown only once — copy it and paste it below."
+    },
+    {
+      "name": "cn_gitee_open_token",
+      "value": "Create a token on Gitee"
+    },
+    {
+      "name": "cn_gitee_token",
+      "value": "Personal access token"
     }
   ]
 }

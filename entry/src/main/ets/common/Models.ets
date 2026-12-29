@@ -311,15 +311,22 @@ export interface UploadResult {
   bytes: number;
 }
 
+/** 这些错误码的提示后面附上宿主原话（安卓 ApiError.userText 同口径）。 */
+const GIT_HINT_CODES: string[] = ['DIRTY', 'NO_UPSTREAM', 'DIVERGED', 'AUTH_FAILED', 'DETACHED', 'REMOTE_UNAVAILABLE',
+  'NON_FAST_FORWARD', 'REJECTED', 'PUSH_REJECTED', 'BROWSER_UNAVAILABLE'];
+
 /** 统一的 API 错误：HTTP 状态 + 宿主 code（明文错误响应才有）。 */
 export class ApiError extends Error {
   httpStatus: number;
   code: string;
+  /** 1.2.0：上游错误对象（devtools 扩展的 error.{path,publicKey,settingsUrl,…}）；没有为 null。 */
+  details: Record<string, Object> | null = null;
 
-  constructor(httpStatus: number, code: string, message: string) {
+  constructor(httpStatus: number, code: string, message: string, details?: Record<string, Object> | null) {
     super(message);
     this.httpStatus = httpStatus;
     this.code = code;
+    this.details = details !== undefined ? details : null;
   }
 
   /** 由错误码映射出用户可读文案，各页统一调用。 */
@@ -335,10 +342,27 @@ export class ApiError extends Error {
       'bad-response': T('host_reply_has_an_unexpected_format'),
       'plugin_auto_unavailable': T('dsh_on_this_computer_has_no_self'),
       'network': T('network_unreachable_make_sure_the'),
+      // 1.2.0 对齐安卓 1.1.13/1.1.14：Git 拉取 / 推送的可照做提示，宿主原话附在后面
+      'DIRTY': T('git_err_dirty'),
+      'NO_UPSTREAM': T('git_err_no_upstream'),
+      'DIVERGED': T('git_err_diverged'),
+      'AUTH_FAILED': T('git_err_auth_failed'),
+      'DETACHED': T('git_err_detached'),
+      'REMOTE_UNAVAILABLE': T('git_err_remote_unavailable'),
+      'NON_FAST_FORWARD': T('git_err_non_fast_forward'),
+      'REJECTED': T('git_err_non_fast_forward'),
+      'PUSH_REJECTED': T('git_err_push_rejected'),
+      'BROWSER_UNAVAILABLE': T('dev_browser_unavailable'),
       '': this.message
     };
     const text: string | undefined = map[this.code];
-    return text !== undefined ? text : this.message;
+    if (text === undefined) {
+      return this.message;
+    }
+    if (this.code !== '' && GIT_HINT_CODES.indexOf(this.code) >= 0 && this.message && this.message !== this.code) {
+      return text + ' ' + this.message;
+    }
+    return text;
   }
 }
 

@@ -382,7 +382,7 @@ struct SkillsPage {
                 void this.openRow(row);
               }
             })
-          }, (row: RowItem) => this.tab + ':' + row.id + ':' + row.scope)
+          }, (row: RowItem, index: number) => this.tab + ':' + index + ':' + row.id + ':' + row.scope)
         }
         .layoutWeight(1).width('100%')
       }

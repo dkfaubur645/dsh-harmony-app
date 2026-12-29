@@ -49,6 +49,18 @@ const NAV_ITEMS: NavItem[] = [
   new NavItem('nav_glyph_nav_workspaces_files', 'nav_workspaces_files', 'pages/WorkspacesPage', 0), // Folder
   new NavItem('nav_glyph_files_2', 'files_2', 'pages/FilesPage', 0),
   new NavItem('nav_glyph_nav_snapshots', 'nav_snapshots', 'pages/SnapshotPage', 0), // History（1.1.3 快照）
+  // 1.2.0 对齐安卓 1.1.15 / 1.1.17：devtools 扩展各页 + 本地文件 / 本地代码 + Gitee + SSH 密钥
+  new NavItem('nav_glyph_nav_database', 'nav_database', 'pages/DatabasePage', 0), // Storage
+  new NavItem('nav_glyph_nav_code_search', 'nav_code_search', 'pages/CodeSearchPage', 0), // Search
+  new NavItem('nav_glyph_nav_project', 'nav_project', 'pages/ProjectPage', 0), // Info
+  new NavItem('nav_glyph_nav_deps', 'nav_deps', 'pages/DepsPage', 0), // AccountTree
+  new NavItem('nav_glyph_nav_project_memory', 'nav_project_memory', 'pages/ProjectMemoryPage', 0), // Psychology
+  new NavItem('nav_glyph_nav_subagent_tasks', 'nav_subagent_tasks', 'pages/SubagentTasksPage', 0), // Groups
+  new NavItem('nav_glyph_nav_build', 'nav_build', 'pages/BuildPage', 0), // Build
+  new NavItem('nav_glyph_nav_local_files', 'nav_local_files', 'pages/LocalFilesPage', 0), // PhoneAndroid
+  new NavItem('nav_glyph_nav_local_code', 'nav_local_code', 'pages/LocalCodePage', 0), // Code
+  new NavItem('G', 'nav_gitee', 'pages/GiteePage', 0), // Cloud
+  new NavItem('nav_glyph_nav_ssh_keys', 'nav_ssh_keys', 'pages/SshKeysPage', 0), // Key
   new NavItem('nav_glyph_sync_extensions', 'sync_extensions', 'pages/ExtensionsPage', 0), // Widgets
   new NavItem('nav_glyph_sync_favorites_short', 'sync_favorites_short', 'pages/FavoritesPage', 0), // Star
   new NavItem('nav_glyph_nav_artifacts', 'nav_artifacts', 'pages/ArtifactsPage', 0), // FolderOpen

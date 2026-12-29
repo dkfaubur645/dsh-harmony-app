@@ -8551,6 +8551,1414 @@
     {
       "name": "cw_waited_prefix",
       "value": "已尝试唤醒并重试 {0} 次。"
+    },
+    {
+      "name": "git_err_dirty",
+      "value": "工作区有未提交的改动，拉取已停下（不会覆盖你的改动）：先提交或暂存，再拉取。"
+    },
+    {
+      "name": "git_err_no_upstream",
+      "value": "这条分支还没有上游分支：先在电脑上推送一次建立跟踪，或给分支设置上游。"
+    },
+    {
+      "name": "git_err_diverged",
+      "value": "本地与远端已经分叉，拉取已停下（不会自动合并）：回电脑上合并或变基后再试。"
+    },
+    {
+      "name": "git_err_auth_failed",
+      "value": "远端认证失败：电脑上没有可用的远端凭据（SSH 密钥或令牌），回电脑上配好后再试。"
+    },
+    {
+      "name": "git_err_detached",
+      "value": "现在不在任何分支上（游离 HEAD）：回电脑上切回一条分支再试。"
+    },
+    {
+      "name": "git_err_remote_unavailable",
+      "value": "连不上远端仓库：检查电脑的网络与远端地址后再试。"
+    },
+    {
+      "name": "git_err_non_fast_forward",
+      "value": "远端有你还没拉取的提交，推送已被拒绝（不会强推、不会自动合并）：先拉取，处理好再推送。"
+    },
+    {
+      "name": "git_err_push_rejected",
+      "value": "远端拒绝了这次推送（受保护分支或远端钩子）：回电脑上看一下远端规则。"
+    },
+    {
+      "name": "dev_browser_unavailable",
+      "value": "devtools 扩展连不上服务器浏览器的调试端口：扩展默认连 127.0.0.1:9223，而服务器浏览器（Companion / server-browser）用的是 9222。在电脑上设置环境变量 DSH_BROWSER_CDP=http://127.0.0.1:9222 后重启 DSH，再回来刷新。"
+    },
+    {
+      "name": "cleartext_skipped",
+      "value": "{0}：地址不合规，已跳过"
+    },
+    {
+      "name": "gitpull_no_devtools",
+      "value": "宿主没有拉取接口：电脑上的移动插件没有 Git 拉取补丁，也没装 dsh-mobile-devtools 扩展。在电脑上装好扩展并重启 DSH 后再试（安装命令见新手引导第 4 屏或快照页）。"
+    },
+    {
+      "name": "snap_host_too_old_dev",
+      "value": "宿主没有快照接口：电脑上的移动插件没有快照补丁，也没装 dsh-mobile-devtools 扩展。装好扩展（下面的命令）并重启 DSH 后再回来。"
+    },
+    {
+      "name": "snap_401_hint",
+      "value": "工作区能正常读取，只有快照接口回 401：多半是电脑上的移动插件升级后覆盖了快照补丁或权限，不是本机凭据失效，不用重新配对。重新打补丁或改装 dsh-mobile-devtools 扩展后重启 DSH 即可。"
+    },
+    {
+      "name": "push_blocked_detached",
+      "value": "现在不在任何分支上（游离 HEAD），没法推送：回电脑上切回一条分支。"
+    },
+    {
+      "name": "push_blocked_no_upstream",
+      "value": "分支 {0} 还没有上游分支：先在电脑上推送一次建立跟踪。"
+    },
+    {
+      "name": "push_preview_head",
+      "value": "把分支 {0} 推送到 {1}？\n领先 {2} 个提交"
+    },
+    {
+      "name": "push_preview_behind",
+      "value": "落后远端 {0} 个提交：推送会被拒绝，先拉取再推"
+    },
+    {
+      "name": "push_preview_dirty",
+      "value": "注意：{0} 个未提交改动不会被推上去"
+    },
+    {
+      "name": "push_preview_never_force",
+      "value": "永不强推，不会自动合并。"
+    },
+    {
+      "name": "push_nothing",
+      "value": "没有可推送的提交，已是最新（{0}）"
+    },
+    {
+      "name": "push_done_n",
+      "value": "已推送 {0} 个提交（{1} → {2}）"
+    },
+    {
+      "name": "push_done_branch",
+      "value": "已推送 {0}"
+    },
+    {
+      "name": "dur_s",
+      "value": "{0}秒"
+    },
+    {
+      "name": "dur_ms",
+      "value": "{0}分{1}秒"
+    },
+    {
+      "name": "dur_hm",
+      "value": "{0}时{1}分"
+    },
+    {
+      "name": "dev_st_running",
+      "value": "运行中"
+    },
+    {
+      "name": "dev_st_queued",
+      "value": "排队中"
+    },
+    {
+      "name": "dev_st_done",
+      "value": "已完成"
+    },
+    {
+      "name": "dev_st_failed",
+      "value": "失败"
+    },
+    {
+      "name": "dev_st_stopped",
+      "value": "已停止"
+    },
+    {
+      "name": "dev_st_unknown",
+      "value": "未知"
+    },
+    {
+      "name": "dep_unknown_eco",
+      "value": "未知生态"
+    },
+    {
+      "name": "build_check",
+      "value": "检查项"
+    },
+    {
+      "name": "db_err_name",
+      "value": "先填连接名"
+    },
+    {
+      "name": "db_err_path",
+      "value": "先填 SQLite 文件路径"
+    },
+    {
+      "name": "db_err_host",
+      "value": "先填主机地址"
+    },
+    {
+      "name": "db_err_database",
+      "value": "先填数据库名"
+    },
+    {
+      "name": "db_err_port",
+      "value": "端口要是 1 到 65535 的整数"
+    },
+    {
+      "name": "et_midnight",
+      "value": "午夜蓝"
+    },
+    {
+      "name": "et_dracula",
+      "value": "德古拉"
+    },
+    {
+      "name": "et_solarized_light",
+      "value": "日光浅色"
+    },
+    {
+      "name": "et_paper",
+      "value": "纸面白"
+    },
+    {
+      "name": "nav_database",
+      "value": "数据库"
+    },
+    {
+      "name": "nav_code_search",
+      "value": "代码搜索"
+    },
+    {
+      "name": "nav_project",
+      "value": "项目信息"
+    },
+    {
+      "name": "nav_deps",
+      "value": "依赖"
+    },
+    {
+      "name": "nav_project_memory",
+      "value": "项目记忆"
+    },
+    {
+      "name": "nav_subagent_tasks",
+      "value": "子代理任务"
+    },
+    {
+      "name": "nav_build",
+      "value": "远端构建"
+    },
+    {
+      "name": "nav_local_files",
+      "value": "本地文件"
+    },
+    {
+      "name": "nav_local_code",
+      "value": "本地代码"
+    },
+    {
+      "name": "nav_gitee",
+      "value": "Gitee"
+    },
+    {
+      "name": "nav_ssh_keys",
+      "value": "SSH 密钥"
+    },
+    {
+      "name": "nav_glyph_nav_database",
+      "value": "库"
+    },
+    {
+      "name": "nav_glyph_nav_code_search",
+      "value": "搜"
+    },
+    {
+      "name": "nav_glyph_nav_project",
+      "value": "项"
+    },
+    {
+      "name": "nav_glyph_nav_deps",
+      "value": "依"
+    },
+    {
+      "name": "nav_glyph_nav_project_memory",
+      "value": "忆"
+    },
+    {
+      "name": "nav_glyph_nav_subagent_tasks",
+      "value": "任"
+    },
+    {
+      "name": "nav_glyph_nav_build",
+      "value": "构"
+    },
+    {
+      "name": "nav_glyph_nav_local_files",
+      "value": "本"
+    },
+    {
+      "name": "nav_glyph_nav_local_code",
+      "value": "码"
+    },
+    {
+      "name": "nav_glyph_nav_ssh_keys",
+      "value": "钥"
+    },
+    {
+      "name": "dev_missing_title",
+      "value": "宿主未装 devtools 扩展"
+    },
+    {
+      "name": "dev_missing_text",
+      "value": "这台 DSH 还没装 dsh-mobile-devtools（或装了还没重启 DSH），数据库 / 代码搜索 / 浏览器增强 / 项目 / 依赖 / 记忆 / 构建 / Gitee / SSH 密钥暂时用不了，其它功能不受影响。在电脑上把扩展装进 DSH 实际运行的 profile 并重启 DSH 后再回来重试。"
+    },
+    {
+      "name": "dev_missing_bundles",
+      "value": "先把 tgz 放进电脑的 ~/.dsh/packages/；装完确认 ~/.dsh/profiles/web/package.json 的 dsh.profile.bundles 里有 dsh-mobile-devtools，再重启 DSH。一键脚本可带 --with-devtools（Windows：-WithDevtools）。"
+    },
+    {
+      "name": "dev_check_again",
+      "value": "装好了，重新检测"
+    },
+    {
+      "name": "dev_no_log",
+      "value": "（暂无日志）"
+    },
+    {
+      "name": "dev_no_workspace",
+      "value": "还没有工作区：先到「工作区与文件」添加一个项目目录"
+    },
+    {
+      "name": "dev_via_devtools",
+      "value": "经 dsh-mobile-devtools 扩展"
+    },
+    {
+      "name": "dev_exit_code",
+      "value": "退出码 {0}"
+    },
+    {
+      "name": "db_connections",
+      "value": "连接（{0}）"
+    },
+    {
+      "name": "db_new_conn",
+      "value": "新增数据库连接"
+    },
+    {
+      "name": "db_new_conn_short",
+      "value": "新增连接"
+    },
+    {
+      "name": "db_conn_name",
+      "value": "连接名"
+    },
+    {
+      "name": "db_conn_name_ph",
+      "value": "如：本地账本 / 生产库（只读）"
+    },
+    {
+      "name": "db_type",
+      "value": "类型"
+    },
+    {
+      "name": "db_sqlite_path",
+      "value": "SQLite 文件路径（宿主上）"
+    },
+    {
+      "name": "db_sqlite_hint",
+      "value": "路径是 DSH 所在电脑上的绝对路径，且须在已登记的工作区内；手机不直接读这个文件。"
+    },
+    {
+      "name": "db_host",
+      "value": "主机"
+    },
+    {
+      "name": "db_port",
+      "value": "端口"
+    },
+    {
+      "name": "db_database",
+      "value": "数据库名"
+    },
+    {
+      "name": "db_user",
+      "value": "用户名"
+    },
+    {
+      "name": "db_cred_ref",
+      "value": "凭据引用名（credentialRef）"
+    },
+    {
+      "name": "db_cred_hint",
+      "value": "密码不要填在手机上，也不要发到聊天里：先在宿主凭据库里把数据库密码存好（起个引用名），这里只填那个引用名，宿主连接时自己去取。"
+    },
+    {
+      "name": "db_added",
+      "value": "连接已添加"
+    },
+    {
+      "name": "db_delete_title",
+      "value": "删除这个连接？"
+    },
+    {
+      "name": "db_delete_msg",
+      "value": "只删宿主上保存的连接配置，不删数据库本身和里面的数据。"
+    },
+    {
+      "name": "db_deleted",
+      "value": "连接已删除"
+    },
+    {
+      "name": "db_tables",
+      "value": "表"
+    },
+    {
+      "name": "db_loading_tables",
+      "value": "正在读取表清单…"
+    },
+    {
+      "name": "db_no_tables",
+      "value": "这个连接里没有表（或宿主没有回表清单）"
+    },
+    {
+      "name": "db_schema_of",
+      "value": "表结构 · {0}"
+    },
+    {
+      "name": "db_loading_schema",
+      "value": "正在读取表结构…"
+    },
+    {
+      "name": "db_no_columns",
+      "value": "宿主没有回列信息"
+    },
+    {
+      "name": "db_pk",
+      "value": "主键"
+    },
+    {
+      "name": "db_not_null",
+      "value": "非空"
+    },
+    {
+      "name": "db_sql_query",
+      "value": "SQL 查询（只读）"
+    },
+    {
+      "name": "db_row_limit",
+      "value": "行数上限"
+    },
+    {
+      "name": "db_run",
+      "value": "执行"
+    },
+    {
+      "name": "db_export_csv",
+      "value": "导出 CSV"
+    },
+    {
+      "name": "db_readonly_hint",
+      "value": "查询在宿主上执行，只允许 SELECT / WITH / EXPLAIN / SHOW / DESCRIBE；上限 1000 行、10 秒超时。"
+    },
+    {
+      "name": "db_enter_sql",
+      "value": "先输入 SQL"
+    },
+    {
+      "name": "db_no_csv",
+      "value": "宿主没有回 CSV 内容"
+    },
+    {
+      "name": "db_csv_saved",
+      "value": "已保存 {0}（{1}）"
+    },
+    {
+      "name": "db_result",
+      "value": "结果（{0} 行）"
+    },
+    {
+      "name": "db_result_truncated",
+      "value": "结果（{0} 行，已截断）"
+    },
+    {
+      "name": "db_no_rows",
+      "value": "执行完成，没有返回行。"
+    },
+    {
+      "name": "db_truncated_hint",
+      "value": "结果超过行数上限，只显示了一部分；调大行数上限或在 SQL 里加条件再查。"
+    },
+    {
+      "name": "db_empty_title",
+      "value": "还没有连接"
+    },
+    {
+      "name": "db_empty_text",
+      "value": "点右上角「新增连接」，填宿主上能连到的 SQLite 文件，或 MySQL / PostgreSQL 的地址。密码不用填在手机上，只填凭据引用名。"
+    },
+    {
+      "name": "cs_pick_ws",
+      "value": "先选一个工作区"
+    },
+    {
+      "name": "cs_enter_keyword",
+      "value": "先输入要搜索的关键字"
+    },
+    {
+      "name": "cs_keyword_ph",
+      "value": "关键字：函数名、报错文案、配置键…"
+    },
+    {
+      "name": "cs_type_ph",
+      "value": "文件类型 kt / ts"
+    },
+    {
+      "name": "cs_dir_ph",
+      "value": "子目录（可空）"
+    },
+    {
+      "name": "cs_searching",
+      "value": "搜索中…"
+    },
+    {
+      "name": "cs_hint",
+      "value": "在宿主上搜这个工作区的文件内容（.gitignore 排除的目录通常不搜）。点一条结果打开文件并定位到那一行。"
+    },
+    {
+      "name": "cs_no_workspace",
+      "value": "还没有工作区：先到「工作区与文件」添加一个项目目录，再回来搜代码"
+    },
+    {
+      "name": "cs_intro_title",
+      "value": "搜工作区里的代码"
+    },
+    {
+      "name": "cs_intro_text",
+      "value": "选工作区、输入关键字，点「搜索」。结果按文件逐行列出，点开直达那一行。"
+    },
+    {
+      "name": "cs_no_results",
+      "value": "没有结果"
+    },
+    {
+      "name": "cs_no_results_text",
+      "value": "没有匹配「{0}」的结果：换个关键字，或放宽文件类型 / 子目录过滤再试。"
+    },
+    {
+      "name": "cs_truncated",
+      "value": "结果太多，只显示前 {0} 条：加文件类型 / 子目录过滤，或把关键字写得更具体。"
+    },
+    {
+      "name": "cs_results",
+      "value": "结果（{0} 条）"
+    },
+    {
+      "name": "fp_jump_line",
+      "value": "定位第 {0} 行"
+    },
+    {
+      "name": "pj_info",
+      "value": "项目信息"
+    },
+    {
+      "name": "pj_type",
+      "value": "项目类型"
+    },
+    {
+      "name": "pj_type_unknown",
+      "value": "宿主未识别出类型"
+    },
+    {
+      "name": "pj_app_name",
+      "value": "应用名"
+    },
+    {
+      "name": "pj_app_name_hint",
+      "value": "显示给用户看的名字"
+    },
+    {
+      "name": "pj_name",
+      "value": "项目名"
+    },
+    {
+      "name": "pj_name_hint",
+      "value": "清单文件里的 name"
+    },
+    {
+      "name": "pj_package",
+      "value": "包名"
+    },
+    {
+      "name": "pj_package_hint",
+      "value": "如 com.example.app，改动影响安装与商店上架"
+    },
+    {
+      "name": "pj_version",
+      "value": "版本"
+    },
+    {
+      "name": "pj_version_hint",
+      "value": "清单文件里的 version"
+    },
+    {
+      "name": "pj_not_set",
+      "value": "（未设置）"
+    },
+    {
+      "name": "pj_edit_hint",
+      "value": "点任意一行修改；保存前宿主会自动打一个快照，改错了可以到「快照」页回滚。"
+    },
+    {
+      "name": "pj_ws_path",
+      "value": "工作区路径"
+    },
+    {
+      "name": "pj_editor_theme",
+      "value": "编辑器主题"
+    },
+    {
+      "name": "pj_theme_note",
+      "value": "主题保存在本机，作为代码预览配色的偏好。"
+    },
+    {
+      "name": "pj_theme_set",
+      "value": "编辑器主题已设为「{0}」"
+    },
+    {
+      "name": "pj_dark",
+      "value": "深色"
+    },
+    {
+      "name": "pj_light",
+      "value": "浅色"
+    },
+    {
+      "name": "pj_err_empty",
+      "value": "不能为空"
+    },
+    {
+      "name": "pj_err_package",
+      "value": "包名形如 com.example.app（点分隔，每段字母开头）"
+    },
+    {
+      "name": "pj_package_warn",
+      "value": "包名改动会影响安装覆盖与应用商店上架，确认无误再保存。"
+    },
+    {
+      "name": "pj_snapshot_note",
+      "value": "保存前宿主会自动打一个快照，改错了可以回滚。"
+    },
+    {
+      "name": "pj_saved",
+      "value": "已保存（改前快照已自动打好）"
+    },
+    {
+      "name": "dep_eco_count",
+      "value": "{0}（{1}）"
+    },
+    {
+      "name": "dep_lock_yes",
+      "value": "有锁文件"
+    },
+    {
+      "name": "dep_lock_no",
+      "value": "无锁文件"
+    },
+    {
+      "name": "dep_verify",
+      "value": "验证"
+    },
+    {
+      "name": "dep_update",
+      "value": "更新"
+    },
+    {
+      "name": "dep_update_title",
+      "value": "更新 {0} 依赖？"
+    },
+    {
+      "name": "dep_update_msg",
+      "value": "会在宿主上执行该生态的更新命令，可能改动锁文件与本地依赖目录，耗时也可能较长。建议先到「快照」页打一个快照再更新。"
+    },
+    {
+      "name": "dep_eco_empty",
+      "value": "这个生态下没有依赖条目"
+    },
+    {
+      "name": "dep_no_match",
+      "value": "没有匹配「{0}」的依赖"
+    },
+    {
+      "name": "dep_filter",
+      "value": "筛选依赖名"
+    },
+    {
+      "name": "dep_none_title",
+      "value": "没有依赖清单"
+    },
+    {
+      "name": "dep_none_text",
+      "value": "宿主在这个工作区里没识别到依赖清单（没有 package.json / build.gradle / oh-package.json5 / requirements.txt 等，或扩展还没支持这种项目）。"
+    },
+    {
+      "name": "dep_running",
+      "value": "正在宿主上执行「{0}」，装包可能要一会儿…"
+    },
+    {
+      "name": "mem_tab_memory",
+      "value": "记忆"
+    },
+    {
+      "name": "mem_tab_skills",
+      "value": "技能"
+    },
+    {
+      "name": "mem_search_ph",
+      "value": "检索：标题 / 正文 / 标签"
+    },
+    {
+      "name": "mem_new",
+      "value": "新增记忆"
+    },
+    {
+      "name": "mem_edit",
+      "value": "编辑记忆"
+    },
+    {
+      "name": "mem_count",
+      "value": "记忆（{0}）"
+    },
+    {
+      "name": "mem_ai_note",
+      "value": "记忆可能由 agent 写入，内容可能含 AI 生成内容，使用前请核对。"
+    },
+    {
+      "name": "mem_empty",
+      "value": "这个工作区还没有项目记忆：点「新增记忆」，把约定、坑和结论记下来，下次会话还能接着用。"
+    },
+    {
+      "name": "mem_no_match",
+      "value": "没有匹配「{0}」的记忆，换个词试试"
+    },
+    {
+      "name": "mem_untitled",
+      "value": "（无标题）"
+    },
+    {
+      "name": "mem_title_ph",
+      "value": "标题，如：发布流程 / 已知坑"
+    },
+    {
+      "name": "mem_body_ph",
+      "value": "把约定、结论、踩过的坑写清楚，下次会话直接能用"
+    },
+    {
+      "name": "mem_tags_ph",
+      "value": "标签（逗号分隔，可留空）"
+    },
+    {
+      "name": "mem_err_title",
+      "value": "先填标题"
+    },
+    {
+      "name": "mem_err_body",
+      "value": "先填正文"
+    },
+    {
+      "name": "mem_saved",
+      "value": "记忆已保存"
+    },
+    {
+      "name": "mem_delete_title",
+      "value": "删除这条记忆？"
+    },
+    {
+      "name": "mem_delete_msg",
+      "value": "「{0}」会从项目记忆里删掉，之后的会话就读不到它了。此操作不能撤销。"
+    },
+    {
+      "name": "mem_deleted",
+      "value": "记忆已删除"
+    },
+    {
+      "name": "mem_skills_count",
+      "value": "技能（{0}，只读）"
+    },
+    {
+      "name": "mem_skills_empty",
+      "value": "宿主没有回技能条目：这个工作区可能还没装技能，或扩展还没接上技能清单。"
+    },
+    {
+      "name": "mem_skills_readonly",
+      "value": "技能在这里只看不改；增删改请到「技能」页或宿主的技能管理里做。"
+    },
+    {
+      "name": "sat_subtitle",
+      "value": "宿主任务树（与会话子代理不同）"
+    },
+    {
+      "name": "sat_intro",
+      "value": "这里是宿主汇总的子代理任务（只读）；要续话或打断某个会话派出的子代理，去那个会话里的「子代理」页。"
+    },
+    {
+      "name": "sat_empty_title",
+      "value": "暂无子代理任务"
+    },
+    {
+      "name": "sat_empty",
+      "value": "宿主没有回任务数据：这个工作区可能还没跑过子代理任务，或扩展的任务源还没接上（空源）。这不是加载失败，刷新也不会变出任务来。"
+    },
+    {
+      "name": "sat_empty_with_note",
+      "value": "宿主当前没有回任务数据（原因见上方说明）。派过子代理任务后回来刷新看看。"
+    },
+    {
+      "name": "sat_count",
+      "value": "任务（{0}）"
+    },
+    {
+      "name": "sat_count_running",
+      "value": "任务（{0}，运行中自动刷新）"
+    },
+    {
+      "name": "sat_took",
+      "value": "耗时 {0}"
+    },
+    {
+      "name": "sat_untitled",
+      "value": "（无标题任务）"
+    },
+    {
+      "name": "build_kind",
+      "value": "构建类型（auto = 宿主自动识别）"
+    },
+    {
+      "name": "build_start",
+      "value": "开始构建"
+    },
+    {
+      "name": "build_building",
+      "value": "构建中…"
+    },
+    {
+      "name": "build_started",
+      "value": "构建已开始"
+    },
+    {
+      "name": "build_job",
+      "value": "任务 {0}"
+    },
+    {
+      "name": "build_none",
+      "value": "这个工作区还没有构建记录：点「开始构建」，日志会实时回显到这里。"
+    },
+    {
+      "name": "build_log",
+      "value": "构建日志"
+    },
+    {
+      "name": "build_checks",
+      "value": "结构检查（{0}）"
+    },
+    {
+      "name": "build_artifacts",
+      "value": "产物（{0}）"
+    },
+    {
+      "name": "build_no_artifacts_yet",
+      "value": "构建还没产出文件…"
+    },
+    {
+      "name": "build_no_artifacts",
+      "value": "这次构建没有回产物清单；产物可能在工作区的输出目录里，可到「工作区与文件」里找。"
+    },
+    {
+      "name": "build_download",
+      "value": "下载"
+    },
+    {
+      "name": "build_path_copied",
+      "value": "已复制路径"
+    },
+    {
+      "name": "build_relative_path",
+      "value": "产物路径是相对路径且拿不到工作区路径，无法定位文件：{0}"
+    },
+    {
+      "name": "build_saved",
+      "value": "已保存 {0}（{1}）"
+    },
+    {
+      "name": "build_saved_truncated",
+      "value": "已保存 {0}（{1}，文件过大只下了一部分）"
+    },
+    {
+      "name": "build_download_failed",
+      "value": "下载失败：{0}"
+    },
+    {
+      "name": "gt_subtitle",
+      "value": "仓库 / PR / Issues / 流水线"
+    },
+    {
+      "name": "gt_not_connected_title",
+      "value": "还没有连接 Gitee"
+    },
+    {
+      "name": "gt_not_connected",
+      "value": "去「连接器」页，用 Gitee 私人令牌（设置 → 安全设置 → 私人令牌，scope 勾 user_info / projects / pull_requests / issues / notes）连接后，再回来看仓库、PR 和 Issues。"
+    },
+    {
+      "name": "gt_go_connectors",
+      "value": "去连接器"
+    },
+    {
+      "name": "gt_no_repos",
+      "value": "这个账号下没有可见仓库。"
+    },
+    {
+      "name": "gt_private",
+      "value": "私有"
+    },
+    {
+      "name": "gt_default_branch",
+      "value": "默认分支 {0}"
+    },
+    {
+      "name": "gt_open_issues",
+      "value": "未关 Issue {0}"
+    },
+    {
+      "name": "gt_clone",
+      "value": "克隆到工作区"
+    },
+    {
+      "name": "gt_cloning",
+      "value": "克隆中…"
+    },
+    {
+      "name": "gt_back_repos",
+      "value": "返回仓库列表"
+    },
+    {
+      "name": "gt_open_web",
+      "value": "在 Gitee 打开"
+    },
+    {
+      "name": "gt_pipelines",
+      "value": "流水线"
+    },
+    {
+      "name": "gt_open",
+      "value": "打开"
+    },
+    {
+      "name": "gt_merged",
+      "value": "已合并"
+    },
+    {
+      "name": "gt_closed",
+      "value": "已关闭"
+    },
+    {
+      "name": "gt_all",
+      "value": "全部"
+    },
+    {
+      "name": "gt_progressing",
+      "value": "进行中"
+    },
+    {
+      "name": "gt_draft",
+      "value": "草稿"
+    },
+    {
+      "name": "gt_no_pulls",
+      "value": "没有符合条件的 Pull Request。"
+    },
+    {
+      "name": "gt_no_issues",
+      "value": "没有符合条件的 Issue。"
+    },
+    {
+      "name": "gt_pipes_note",
+      "value": "流水线（Gitee Go）无公开 OpenAPI，这里暂时查不到运行状态（状态占位）。点下面的按钮去 Gitee 网页看该仓库的流水线与构建历史。"
+    },
+    {
+      "name": "gt_pipes_open",
+      "value": "去 Gitee 看流水线"
+    },
+    {
+      "name": "gt_on_host",
+      "value": "已在宿主机上"
+    },
+    {
+      "name": "gt_clone_done",
+      "value": "仓库目录：{0}\n去「工作区与文件」把这个目录添加为工作区，就能改代码、提交、推送了。"
+    },
+    {
+      "name": "gt_copy_path",
+      "value": "复制路径"
+    },
+    {
+      "name": "gt_go_workspaces",
+      "value": "去工作区"
+    },
+    {
+      "name": "gt_need_key",
+      "value": "私有仓库需要 SSH 公钥"
+    },
+    {
+      "name": "gt_need_key_text",
+      "value": "已在宿主机生成 SSH 密钥。把下面这把公钥加到平台的 SSH 设置页，再点一次「克隆到工作区」。"
+    },
+    {
+      "name": "gt_copy_key",
+      "value": "复制公钥"
+    },
+    {
+      "name": "gt_key_copied",
+      "value": "已复制公钥"
+    },
+    {
+      "name": "gt_open_ssh",
+      "value": "打开 SSH 设置"
+    },
+    {
+      "name": "ssh_subtitle",
+      "value": "私有仓克隆 / 推送用"
+    },
+    {
+      "name": "ssh_intro",
+      "value": "连接器令牌存在服务器保险库里，克隆私有仓库靠宿主机的 SSH 密钥：每平台一把，私钥不出宿主机。生成后把公钥加到对应平台的 SSH 设置页，即可一键克隆和推送。"
+    },
+    {
+      "name": "ssh_generated",
+      "value": "已生成"
+    },
+    {
+      "name": "ssh_not_generated",
+      "value": "未生成"
+    },
+    {
+      "name": "ssh_fingerprint",
+      "value": "指纹"
+    },
+    {
+      "name": "ssh_generate",
+      "value": "生成密钥"
+    },
+    {
+      "name": "ssh_copy_key",
+      "value": "复制公钥"
+    },
+    {
+      "name": "ssh_test",
+      "value": "测试连接"
+    },
+    {
+      "name": "ssh_open_settings",
+      "value": "打开 SSH 设置页"
+    },
+    {
+      "name": "ssh_authorized",
+      "value": "已授权，克隆 / 推送可用"
+    },
+    {
+      "name": "ssh_not_authorized",
+      "value": "未授权：把公钥加到平台 SSH 设置页后再测"
+    },
+    {
+      "name": "ssh_clone_github",
+      "value": "克隆 GitHub 仓库"
+    },
+    {
+      "name": "ssh_clone_github_hint",
+      "value": "GitHub 没有仓库列表页，在这里填 owner / repo 克隆到宿主机 ~/code/<repo>；Gitee 仓库在 Gitee 页列表里直接点克隆。"
+    },
+    {
+      "name": "ssh_cloned_to",
+      "value": "已克隆到 {0}，去「工作区与文件」添加该目录。"
+    },
+    {
+      "name": "ssh_already_on_host",
+      "value": "已在宿主机上：{0}"
+    },
+    {
+      "name": "ssh_private_repo",
+      "value": "私有仓库：把上方 GitHub 公钥加到 GitHub SSH 设置页，再点克隆。"
+    },
+    {
+      "name": "bd_entry",
+      "value": "开发面板"
+    },
+    {
+      "name": "bd_title",
+      "value": "浏览器开发面板"
+    },
+    {
+      "name": "bd_subtitle",
+      "value": "作用于服务器浏览器当前页"
+    },
+    {
+      "name": "bd_run_js",
+      "value": "执行"
+    },
+    {
+      "name": "bd_run_js_hint",
+      "value": "在服务器浏览器当前页执行一句 JS，返回值显示在下面。"
+    },
+    {
+      "name": "bd_enter_js",
+      "value": "先输入要执行的 JS"
+    },
+    {
+      "name": "bd_eval_no_value",
+      "value": "执行完成（宿主没有回返回值）"
+    },
+    {
+      "name": "bd_eval_missing",
+      "value": "宿主未装 devtools 扩展，JS 执行用不了：装好扩展并重启 DSH 后再试。"
+    },
+    {
+      "name": "bd_console",
+      "value": "控制台"
+    },
+    {
+      "name": "bd_network",
+      "value": "网络"
+    },
+    {
+      "name": "bd_console_empty",
+      "value": "控制台还没有日志：在服务器浏览器里打开 / 刷新一个页面，或在上面执行一句 JS（如 console.log(1)）再刷新。"
+    },
+    {
+      "name": "bd_network_empty",
+      "value": "还没有网络请求记录：在服务器浏览器里打开 / 刷新一个页面再刷新这里。"
+    },
+    {
+      "name": "bd_cookies_empty",
+      "value": "当前页没有 Cookie（或宿主没有回 Cookie 清单）。"
+    },
+    {
+      "name": "bd_cookie_delete_title",
+      "value": "删除这个 Cookie？"
+    },
+    {
+      "name": "bd_cookie_delete_msg",
+      "value": "删除「{0}」（{1}）后，服务器浏览器里这个站可能需要重新登录。"
+    },
+    {
+      "name": "bd_cookie_deleted",
+      "value": "Cookie 已删除"
+    },
+    {
+      "name": "lf_root_local",
+      "value": "本地工作区"
+    },
+    {
+      "name": "lf_root_files",
+      "value": "应用文件"
+    },
+    {
+      "name": "lf_root_cache",
+      "value": "应用缓存"
+    },
+    {
+      "name": "lf_search_short",
+      "value": "搜代码"
+    },
+    {
+      "name": "lf_new_file",
+      "value": "新建文本文件"
+    },
+    {
+      "name": "lf_new_dir",
+      "value": "新建文件夹"
+    },
+    {
+      "name": "lf_import",
+      "value": "从手机导入"
+    },
+    {
+      "name": "lf_download",
+      "value": "从宿主下载"
+    },
+    {
+      "name": "lf_upload",
+      "value": "上传到宿主"
+    },
+    {
+      "name": "lf_export",
+      "value": "导出到手机"
+    },
+    {
+      "name": "lf_rename",
+      "value": "重命名"
+    },
+    {
+      "name": "lf_edit_text",
+      "value": "当文本编辑"
+    },
+    {
+      "name": "lf_search_here",
+      "value": "在此目录搜代码"
+    },
+    {
+      "name": "lf_count",
+      "value": "文件（{0}）"
+    },
+    {
+      "name": "lf_empty",
+      "value": "这个目录是空的：可以新建文本文件、从手机导入，或从宿主下载文件到这里。"
+    },
+    {
+      "name": "lf_sandbox_note",
+      "value": "这里是 App 自己的存储空间（沙箱）；手机其它位置的文件用「从手机导入 / 导出到手机」经系统文件选择器进出。"
+    },
+    {
+      "name": "lf_list_failed",
+      "value": "读取目录失败：{0}"
+    },
+    {
+      "name": "lf_too_big",
+      "value": "文件 {0}，太大不在手机上直接编辑；可上传到宿主处理。"
+    },
+    {
+      "name": "lf_binary",
+      "value": "二进制文件，不能当文本打开"
+    },
+    {
+      "name": "lf_saved",
+      "value": "已保存"
+    },
+    {
+      "name": "lf_op_failed",
+      "value": "操作失败：{0}"
+    },
+    {
+      "name": "lf_bad_name",
+      "value": "名字不能为空，也不能含 / 或 \\"
+    },
+    {
+      "name": "lf_exists",
+      "value": "已有同名文件或文件夹"
+    },
+    {
+      "name": "lf_name_ph",
+      "value": "名字，如 notes.md"
+    },
+    {
+      "name": "lf_delete_title",
+      "value": "删除？"
+    },
+    {
+      "name": "lf_delete_msg",
+      "value": "删除「{0}」？此操作不能撤销。"
+    },
+    {
+      "name": "lf_delete_dir_msg",
+      "value": "删除文件夹「{0}」及里面的所有内容？此操作不能撤销。"
+    },
+    {
+      "name": "lf_imported",
+      "value": "已导入 {0}"
+    },
+    {
+      "name": "lf_exported",
+      "value": "已导出 {0}"
+    },
+    {
+      "name": "lf_need_pair",
+      "value": "还没配对宿主，先配对一台 DSH 再与宿主互传"
+    },
+    {
+      "name": "lf_upload_hint",
+      "value": "把「{0}」上传到所选工作区（可填子目录，须已存在）；重名时宿主自动加后缀，不覆盖。"
+    },
+    {
+      "name": "lf_subdir_ph",
+      "value": "子目录（可空），如 docs"
+    },
+    {
+      "name": "lf_uploaded_to",
+      "value": "已上传到宿主：{0}"
+    },
+    {
+      "name": "lf_upload_failed",
+      "value": "上传失败：{0}"
+    },
+    {
+      "name": "lf_download_hint",
+      "value": "填宿主上的文件绝对路径（须在已登记的工作区内），下载到当前本地目录。"
+    },
+    {
+      "name": "lf_downloading",
+      "value": "正在下载 {0}…"
+    },
+    {
+      "name": "lf_downloaded",
+      "value": "已下载 {0}（{1}）"
+    },
+    {
+      "name": "lf_downloaded_truncated",
+      "value": "已下载 {0}（{1}，文件过大只下了一部分）"
+    },
+    {
+      "name": "lf_download_failed",
+      "value": "下载失败：{0}"
+    },
+    {
+      "name": "lc_subtitle",
+      "value": "在手机本地目录里搜代码"
+    },
+    {
+      "name": "lc_pick_root",
+      "value": "选择要搜索的目录"
+    },
+    {
+      "name": "lc_root_note",
+      "value": "想搜手机其它位置的代码？先在「本地文件」里从手机导入，再回来搜。"
+    },
+    {
+      "name": "lc_change_root",
+      "value": "换目录"
+    },
+    {
+      "name": "lc_query_ph",
+      "value": "关键字（不区分大小写）"
+    },
+    {
+      "name": "lc_scanned",
+      "value": "已扫描 {0} 个文件…"
+    },
+    {
+      "name": "lc_intro",
+      "value": "全文搜索：最多扫 {0} 个文件、单文件 1MB、最多 {1} 条结果，跳过 .git / node_modules 等目录。点结果看带行号的只读预览。"
+    },
+    {
+      "name": "lc_no_results",
+      "value": "在这个目录里没找到「{0}」。只搜文本文件（单文件 1MB 内）。"
+    },
+    {
+      "name": "lc_results",
+      "value": "结果（{0} 条，扫描 {1} 个文件）"
+    },
+    {
+      "name": "lc_results_cut",
+      "value": "结果（{0} 条，扫描 {1} 个文件，已达上限截断）"
+    },
+    {
+      "name": "lc_lines",
+      "value": "{0} 行"
+    },
+    {
+      "name": "lc_lines_at",
+      "value": "{0} 行 · 定位第 {1} 行"
+    },
+    {
+      "name": "lc_preview_cut",
+      "value": "只预览前 {0} 行"
+    },
+    {
+      "name": "lc_edit",
+      "value": "编辑"
+    },
+    {
+      "name": "lp_glyph",
+      "value": "文A"
+    },
+    {
+      "name": "lp_title_zh",
+      "value": "选择语言"
+    },
+    {
+      "name": "lp_title_en",
+      "value": "Choose your language"
+    },
+    {
+      "name": "lp_hint",
+      "value": "之后可在「设置 → 语言」里修改\nYou can change this later in Settings → Language"
+    },
+    {
+      "name": "lp_zh",
+      "value": "简体中文"
+    },
+    {
+      "name": "lp_zh_sub",
+      "value": "Chinese (Simplified)"
+    },
+    {
+      "name": "lp_en_sub",
+      "value": "英文"
+    },
+    {
+      "name": "lp_follow_system",
+      "value": "跟随系统 / Follow system"
+    },
+    {
+      "name": "wg_devtools",
+      "value": "快照与拉取等扩展 {0}"
+    },
+    {
+      "name": "wg_dt_snap",
+      "value": "工作区快照与回滚"
+    },
+    {
+      "name": "wg_dt_snap_d",
+      "value": "改坏了能一键滚回改动前的样子：可手动打点、看差异，回滚前自动打点。快照存在电脑的影子仓库里，不碰工作区自己的 .git，不是 git 仓库也能用。"
+    },
+    {
+      "name": "wg_dt_git",
+      "value": "Git 拉取与推送"
+    },
+    {
+      "name": "wg_dt_git_d",
+      "value": "手机上拉取远端新提交（只 fast-forward，有冲突留给电脑处理、绝不自动合并），也能把本地提交推上去（永不强推）。"
+    },
+    {
+      "name": "wg_dt_more",
+      "value": "数据库、代码搜索、构建、Gitee、SSH 密钥"
+    },
+    {
+      "name": "wg_dt_more_d",
+      "value": "抽屉「工作」组里的数据库、代码搜索、项目信息、依赖、项目记忆、子代理任务、远端构建、Gitee、SSH 密钥都靠它。"
+    },
+    {
+      "name": "wg_dt_standalone",
+      "value": "独立插件，不怕移动插件升级覆盖"
+    },
+    {
+      "name": "wg_dt_standalone_d",
+      "value": "它和移动端插件并存、互不覆盖：移动插件每日升级只换它自己那一份。"
+    },
+    {
+      "name": "wg_dt_put_tgz",
+      "value": "插件包（tgz）先放进电脑的 ~/.dsh/packages/ 持久目录，再装进 profile："
+    },
+    {
+      "name": "wg_dt_bundles",
+      "value": "装完确认 ~/.dsh/profiles/web/package.json 的 dsh.profile.bundles 里有 {0}（只放进 node_modules 不登记不会装载），然后重启 DSH。一键脚本可带 --with-devtools（Windows：-WithDevtools）自动完成。"
+    },
+    {
+      "name": "cn_gitee_too_old",
+      "value": "宿主 Companion 版本过旧，未包含 Gitee 连接器：更新服务器上的 Companion 后刷新本页"
+    },
+    {
+      "name": "cn_update_companion",
+      "value": "需更新 Companion"
+    },
+    {
+      "name": "cn_gitee_token_hint",
+      "value": "在 Gitee → 设置 → 安全设置 → 私人令牌 生成一个私人令牌，scope 勾选 user_info、projects、pull_requests、issues、notes（只读查看够用）。令牌只显示一次，生成后复制粘贴到下面。"
+    },
+    {
+      "name": "cn_gitee_open_token",
+      "value": "打开 Gitee 创建私人令牌"
+    },
+    {
+      "name": "cn_gitee_token",
+      "value": "私人令牌"
     }
   ]
 }

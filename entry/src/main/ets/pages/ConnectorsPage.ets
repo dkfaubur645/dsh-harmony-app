@@ -82,7 +82,15 @@ struct ConnectorsPage {
       return;
     }
     try {
-      this.rows = await this.conn.client.connectors();
+      const rows: Record<string, Object>[] = await this.conn.client.connectors();
+      // 1.2.0（对齐安卓 1.1.16）：宿主 Companion 过旧没有 Gitee 时补一张占位卡，提示更新 Companion，不让整行消失
+      if (rows.length > 0 && !rows.some((r: Record<string, Object>) => jStr(r, 'id') === 'gitee')) {
+        const ph: Record<string, Object> = {
+          'id': 'gitee', 'name': 'Gitee', 'connected': false, 'hostTooOld': true, 'error': T('cn_gitee_too_old')
+        };
+        rows.push(ph);
+      }
+      this.rows = rows;
       try {
         this.settings = await this.api.getHostSettings();
       } catch (e) {
@@ -144,6 +152,9 @@ struct ConnectorsPage {
     if (id === 'github') {
       return '⌥';
     }
+    if (id === 'gitee') {
+      return '⑂';
+    }
     if (id === 'gmail') {
       return '✉';
     }
@@ -164,7 +175,7 @@ struct ConnectorsPage {
     this.authUrl = '';
     this.qr = '';
     this.pollStatus = '';
-    if (id === 'github') {
+    if (id === 'github' || id === 'gitee') {
       this.stage = 'token';
     } else {
       this.stage = jBool(r, 'needsClient') ? 'client' : 'auth';
@@ -238,7 +249,7 @@ struct ConnectorsPage {
 
   async confirm(): Promise<void> {
     const id: string = this.dlgId();
-    if (id === 'github') {
+    if (id === 'github' || id === 'gitee') {
       const res: Record<string, Object> | null = await this.run('configure', { 'token': this.fa });
       if (res) {
         promptAction.showToast({ message: T('connected_2') + jStr(jObj(res, 'connector'), 'account') });
@@ -284,7 +295,7 @@ struct ConnectorsPage {
   }
 
   private confirmText(): string {
-    if (this.dlgId() === 'github') {
+    if (this.dlgId() === 'github' || this.dlgId() === 'gitee') {
       return T('connect');
     }
     if (this.stage === 'client') {
@@ -300,7 +311,7 @@ struct ConnectorsPage {
     if (this.dlgBusy) {
       return false;
     }
-    if (this.dlgId() === 'github' || this.stage === 'client') {
+    if (this.dlgId() === 'github' || this.dlgId() === 'gitee' || this.stage === 'client') {
       return this.fa.trim() !== '';
     }
     if (this.isGoogle() && this.authUrl) {
@@ -397,6 +408,12 @@ struct ConnectorsPage {
         openLinkOrCopy(this.ctx(), 'https://github.com/settings/personal-access-tokens/new');
       })
       this.input(this.fa, 'Personal access token', true, 'a')
+    } else if (this.dlgId() === 'gitee') {
+      this.hint(T('cn_gitee_token_hint'))
+      this.link(T('cn_gitee_open_token'), () => {
+        openLinkOrCopy(this.ctx(), 'https://gitee.com/profile/personal_access_tokens');
+      })
+      this.input(this.fa, T('cn_gitee_token'), true, 'a')
     } else if (this.isGoogle() && this.stage === 'client') {
       this.hint(T('gmail_and_google_drive_share_one') +
         T('gmail_api_drive_api_oauth_consent'))
@@ -564,7 +581,9 @@ struct ConnectorsPage {
         Progress({ value: 0, total: 100, type: ProgressType.Linear }).width('100%').margin({ top: Space.S })
       }
       Row({ space: Space.S }) {
-        if (!jBool(r, 'connected')) {
+        if (jBool(r, 'hostTooOld')) {
+          StatusChip({ text: T('cn_update_companion'), tone: 'bad' })
+        } else if (!jBool(r, 'connected')) {
           Button(T('connect'))
             .fontSize(FontSize.SECTION)
             .backgroundColor($r('app.color.accent'))
@@ -644,7 +663,7 @@ struct ConnectorsPage {
               })
               ForEach(this.rows, (r: Record<string, Object>) => {
                 this.row(r)
-              }, (r: Record<string, Object>) => jStr(r, 'id') + jBool(r, 'connected') + jStr(r, 'error') + this.isAdded(r) +
+              }, (r: Record<string, Object>, index: number) => 'c-' + index + '-' + jStr(r, 'id') + jBool(r, 'connected') + jStr(r, 'error') + this.isAdded(r) +
                 (this.busyId === jStr(r, 'id')))
               SectionTitle({ text: T('baidu_netdisk') })
               InfoBanner({

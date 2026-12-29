@@ -30,6 +30,7 @@ import { DiffView } from '../components/DiffView';
 import { GitOverviewView, OverviewLang, parseGitOverview } from '../common/Extras';
 import { openLinkOrCopy } from '../common/Util';
 import { T, TF } from '../common/I18n';
+import { DevtoolsApi, PushPreview, pushPreviewOf, pushResultText, shouldFallbackToDevtools } from '../common/Devtools';
 
 interface GitRouteParams {
   workspaceId: string;
@@ -415,20 +416,33 @@ struct GitPage {
     if (!this.client || this.busy) {
       return;
     }
-    if (!this.upstream) {
-      promptAction.showToast({ message: T('this_branch_has_no_upstream_yet_push') });
+    // 1.2.0（对齐安卓 1.1.14）：推送前现拉一份仓库预览（分支→上游、领先 / 落后、未提交数）再二次确认，永不强推
+    this.busy = true;
+    let info: GitRepoInfo | null = null;
+    try {
+      info = await this.client.gitRepo(this.workspaceId, this.repo);
+    } catch (e) {
+      promptAction.showToast({ message: this.errText(e as Object) });
+    } finally {
+      this.busy = false;
+    }
+    if (info === null) {
       return;
     }
-    const ok: boolean = await this.confirm(T('push'),
-      TF('push_branch_to', this.branch, this.upstream, this.ahead > 0 ? T('local_ahead_by') + this.ahead + T('commits') : '') +
-        T('pushing_changes_the_remote_repo_and'), T('push'), true);
+    const preview: PushPreview = pushPreviewOf(info);
+    if (preview.blocked) {
+      await this.confirm(T('push'), preview.blocked, T('ok'), false);
+      return;
+    }
+    const ok: boolean = await this.confirm(T('push'), preview.message, T('push'), true);
     if (!ok) {
       return;
     }
+    const upstream: string = info.upstream ? info.upstream : '';
     this.busy = true;
     try {
       const r: GitPushResult = await this.client.gitPush(this.workspaceId, this.repo);
-      promptAction.showToast({ message: TF('pushed', r.branch ? ' ' + r.branch : '') });
+      promptAction.showToast({ message: pushResultText(r as Object as Record<string, Object>, upstream) });
       await this.refresh();
     } catch (e) {
       promptAction.showToast({ message: this.errText(e as Object) });
@@ -458,6 +472,9 @@ struct GitPage {
       if (e.code === 'REMOTE_UNAVAILABLE') {
         return T('gitpull_remote_unavailable');
       }
+      if (e.code === 'service-unknown') {
+        return T('gitpull_no_devtools');
+      }
       if (e.httpStatus === 404 && e.code !== 'NOT_A_REPO' && e.code !== 'NOT_FOUND') {
         return T('gitpull_host_too_old');
       }
@@ -484,7 +501,16 @@ struct GitPage {
     }
     this.busy = true;
     try {
-      const r: GitPullResult = await this.client.gitPull(this.workspaceId, this.repo);
+      let r: GitPullResult;
+      try {
+        r = await this.client.gitPull(this.workspaceId, this.repo);
+      } catch (e0) {
+        // 1.2.0（对齐安卓 1.1.19）：移动插件没有 /git/pull 补丁（404）时回落 dsh-mobile-devtools
+        if (!shouldFallbackToDevtools(e0 as Object)) {
+          throw e0 as Error;
+        }
+        r = await new DevtoolsApi(this.client).gitPull(this.workspaceId, this.repo);
+      }
       if (r.before === r.after || r.changedFiles === 0) {
         promptAction.showToast({ message: TF('gitpull_up_to_date', r.branch ? r.branch : this.branch) });
       } else {

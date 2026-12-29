@@ -15,6 +15,7 @@
  * 通道：候选地址按顺序试（局域网优先、中转兜底），最近成功的记为 activeCandidate。
  * 本类不直接落盘，状态变更通过 onSessionChanged 回调交给页面/Store。
  */
+import { isAllowedHostUrl } from './Cleartext';
 import http from '@ohos.net.http';
 import common from '@ohos.app.ability.common';
 import {
@@ -43,9 +44,9 @@ import { T, TF } from './I18n';
 export const API_PREFIX: string = '/api/mobile/v1';
 /** 随请求头 X-Dsh-App-Version 上报的 App 版本（与 AppScope/app.json5 的 versionName 一致）。 */
 
-export const APP_VERSION: string = '1.1.4';
+export const APP_VERSION: string = '1.2.0';
 /** 与 AppScope/app.json5 versionCode 一致（关于页显示）。 */
-export const APP_VERSION_CODE: number = 1000014;
+export const APP_VERSION_CODE: number = 1000020;
 
 export interface ApiRequestOptions {
   /** 留在 URL 上的查询参数（有序，签名按此顺序）。 */
@@ -230,6 +231,11 @@ export class ApiClient {
     for (let step = 0; step < total; step++) {
       const idx: number = (this.session.activeCandidate + step) % total;
       const base: string = this.session.candidates[idx].url;
+      // 1.2.0 明文策略：会话候选是配对时登记的地址（明文对配对主机放行）；协议不是 http(s) 或带账号密码的跳过
+      if (!isAllowedHostUrl(base, true)) {
+        lastNetError = TF('cleartext_skipped', base);
+        continue;
+      }
       const parts: EnvelopeParts = await this.buildRequest(method, path, opts, base);
       const req = http.createHttp();
       let status: number = 0;
@@ -432,6 +438,10 @@ export class ApiClient {
     for (let step = 0; step < total; step++) {
       const idx: number = (this.session.activeCandidate + step) % total;
       const base: string = this.session.candidates[idx].url;
+      if (!isAllowedHostUrl(base, true)) {
+        lastNetError = TF('cleartext_skipped', base);
+        continue;
+      }
       const parts: EnvelopeParts = await this.buildRequest('POST', path, { body: body }, base);
       const req = http.createHttp();
       let status: number = 0;
