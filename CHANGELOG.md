@@ -1,5 +1,12 @@
 # 更新记录
 
+## 1.2.0（2026-12-29，versionCode 1000020，对齐安卓 v1.1.19）
+
+- 新增 `common/Devtools.ets`（dsh-mobile-devtools 客户端：经 `extension/data` 转发、错误解包、`snapshotCallVia` 降级链、`DbRow` 等纯逻辑）、`common/Cleartext.ets`（明文策略 `isAllowedHostUrl`）、`common/LocalFs.ets`（沙箱文件）、`components/DevKit.ets`（工作区选择、扩展缺失卡、日志框）。
+- 新页面：DatabasePage、CodeSearchPage、ProjectPage、DepsPage、ProjectMemoryPage、SubagentTasksPage、BuildPage、LocalFilesPage、LocalCodePage、GiteePage、SshKeysPage、BrowserDevPage、LanguagePickerPage；NavDrawer「工作」组入口；main_pages 注册。
+- SnapshotPage / GitPage：插件 404 回落 devtools；GitPage 推送前预览确认；FilePreviewPage 支持 `line` 定位；ConnectorsPage 加 Gitee；Pairing / DevicesPage 接明文策略；WelcomeGuidePage 加 devtools 卡；Index 首启语言选择。
+- 版本 1.2.0 / 1000020，新增文案 352 条（base/zh_CN/en_US）。E2ee.ets 未改。
+
 ## 1.1.4（2026-12-28，versionCode 1000014，对齐安卓 v1.1.18）
 
 - **AGC 1.1.2 审核修复（隐私弹窗）**：移除 `pages/Index.ets` 自建隐私声明弹窗与启动同意门，改由 AGC 平台标准化托管隐私声明弹窗统一呈现，消除首次启动出现两个隐私弹窗的问题；`common/Privacy.ets` 保留政策链接与历史同意状态，关于页隐私政策入口不变。

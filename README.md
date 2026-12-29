@@ -2,13 +2,22 @@
 
 用手机连接并控制你电脑或服务器上的 DSH（DeepSeek Harness）。扫码或粘贴邀请即可与宿主配对：局域网直连，不在同一网络时自动走中转，中转只转发端到端加密的密文。
 
-- 当前版本：**1.1.4**（versionCode 1000014，2026-12-28，对齐安卓 v1.1.18 的聊天发送与离线草稿修复；源码修复，尚未构建/提交 AGC，1.1.1 邀请测试中），包名 `com.qdmz.dshclient`
+- 当前版本：**1.2.0**（versionCode 1000020，2026-12-29，对齐安卓 v1.1.19：开发工具扩展 13 页、快照/拉取降级链、明文策略、首启语言选择；源码版，尚未构建/提交 AGC，1.1.1 邀请测试中），包名 `com.qdmz.dshclient`
 - 目标平台：HarmonyOS 6.1.0（API 23），ArkTS + ArkUI
 - 安装包：`release/` 目录只留各版本 SHA256 留档，安装包走 GitHub Release / 应用市场（`.app` 为上架用发布签名包，只能经应用市场分发，不能直接装机）。**1.0.4 加密层有回退，请勿使用**
 - 隐私政策：[docs/privacy-policy.md](docs/privacy-policy.md)（中英，首次启动弹窗展示要点、同意后才申请敏感权限）
 - 应用市场：1.0.5 已于 2026-12-16 提交**邀请测试**（测试期至 2027-03-16），1.0.3 邀请测试仍可用（至 2027-03-03）。公开测试/正式上架需先办 APP 备案（鸿蒙平台、包名 `com.qdmz.dshclient`）与 AI 生成合成服务安全评估，暂未开放
 - English: [README.en.md](README.en.md) · 版本说明：[RELEASE_NOTES.md](RELEASE_NOTES.md)
 - 觉得好用？去 GitHub 点个 Star ⭐ https://github.com/qdmz/dsh-harmony-app
+
+## 1.2.0 更新内容（2026-12-29，对齐安卓 v1.1.19）
+
+- **开发工具扩展页面**（需宿主装 [dsh-mobile-devtools](https://github.com/qdmz/dsh-mobile-devtools) 0.3.3）：数据库（只读查询 + CSV 导出）、代码搜索、项目信息、依赖、项目记忆与技能、子代理任务、远端构建、Gitee、SSH 密钥与一键克隆、服务器浏览器开发面板。未装扩展时页面给出安装命令。
+- **本地文件 / 本地代码**：手机沙箱文件管理、导入导出、与宿主互传，本地全文搜索。
+- **快照与 Git 拉取**：移动插件没有补丁接口时自动回落 devtools；推送前显示分支/上游/领先落后确认，永不强推。
+- **安全**：明文 HTTP 只放行配对主机与私网/本机线路；地址带账号密码或非 http(s) 一律丢弃。
+- **其它**：连接器新增 Gitee；首次启动先选语言再进引导；引导加入 devtools 安装说明。
+- 版本 1.2.0 / 1000020，新增中英文案 352 条。无新权限，配对、对话协议与 E2EE 未改。源码版，尚未构建、未提交 AGC。
 
 ## 1.1.4 更新内容（2026-12-28，对齐安卓 v1.1.18）
 
@@ -216,6 +225,17 @@ curl -fsSL https://cdn.jsdelivr.net/gh/qdmz/dsh-android-app@main/host-tools/comp
 ```
 
 jsDelivr 不通时把地址换成 `https://raw.githubusercontent.com/qdmz/dsh-android-app/main/host-tools/companion/install.sh`。全部端口只绑 127.0.0.1，App 经加密预览管道访问。第一次打开相关页面时自动与扩展包配对；换手机后在服务器上执行 `sudo dsh-companion reset-pairing`。说明见 https://github.com/qdmz/dsh-android-app/tree/main/host-tools/companion
+
+### 6. 可选：开发工具扩展 dsh-mobile-devtools（数据库、代码搜索、远端构建、Gitee、SSH 密钥、快照回落等）
+
+把 `dsh-mobile-devtools-0.3.3.tgz` 放进宿主的 `~/.dsh/packages/`，装进移动端插件所在的 profile 后重启 DSH：
+
+```bash
+mkdir -p ~/.dsh/packages
+dsh plugin --profile web add ~/.dsh/packages/dsh-mobile-devtools-0.3.3.tgz
+```
+
+App 经移动端插件的 `extension/data` 加密转发访问它，不另开端口。改动类操作需要这台手机有 `files.write` 权限。服务器浏览器开发面板需扩展连到 Chromium CDP 9222（设 `DSH_BROWSER_CDP=http://127.0.0.1:9222` 后重启 DSH）。
 
 ### 常见问题
 

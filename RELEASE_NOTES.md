@@ -1,5 +1,31 @@
 # Release notes / 版本说明
 
+## 1.2.0（versionCode 1000020，2026-12-29，对齐安卓 v1.1.19）
+
+**中文**
+
+- **开发工具扩展 dsh-mobile-devtools（13 个新页面）**：抽屉「工作」组新增数据库（只读查询 + CSV 导出，密码不经手机，只传宿主凭据引用名）、代码搜索（点结果打开文件并定位行）、项目信息（应用名/版本/包名修改 + 编辑器主题）、依赖（校验/更新日志）、项目记忆与技能、子代理任务（只读）、远端构建（日志轮询、结构检查、产物保存到手机）、Gitee（仓库 → PR / Issues / 流水线，一键克隆到宿主）、SSH 密钥（生成 / 测试 / 复制公钥，GitHub 仓库克隆）；服务器浏览器页加「开发面板」（控制台、网络、Cookie、执行 JS）。这些页面经移动端插件现成的 `extension/data` 加密转发访问宿主扩展；宿主没装扩展时显示安装命令卡，不当网络错误反复重试。
+- **本地文件 / 本地代码**（纯手机侧）：浏览 App 沙箱文件，新建/重命名/删除/文本编辑，经系统文件选择器从手机导入或导出到手机，上传到宿主、从宿主下载；本地全文搜索 + 带行号预览。
+- **快照与 Git 拉取的降级链**：移动插件没有快照 / 拉取补丁接口（404）时自动改走 dsh-mobile-devtools 并记住；换宿主或扩展被卸时回到插件重试；两边都没有才提示安装命令。快照接口单独 401 而工作区正常时，提示「宿主快照补丁/权限被升级覆盖」，不误报设备失效。
+- **Git 推送前确认**：先读分支、上游、领先/落后与未提交数再弹确认，永不强推；推送/拉取错误码（DIRTY、NO_UPSTREAM、DIVERGED、AUTH_FAILED、NON_FAST_FORWARD 等）给出中英说明；浏览器 CDP 不可用（BROWSER_UNAVAILABLE）提示 9222 端口设置。
+- **明文 HTTP 策略**：配对二维码与手动添加线路只接受 http(s) 且不带账号密码的地址；宿主回包补充的局域网线路，明文只放行私网 / 本机地址，防止注入公网明文线路。
+- **连接器 Gitee**（私人令牌）；宿主 Companion 过旧时显示占位卡「需更新 Companion」。
+- **首次启动语言选择**（简体中文 / English，老用户不弹），之后进入新手引导；引导第 4 屏新增 devtools 扩展说明与安装命令。
+- 数据库结果表的空值改为界面行对象表示（ForEach 条目不含 null），降低 ArkUI 构建风险。
+- 版本 1.2.0 / 1000020，新增中英文案 352 条。无新权限；配对与对话协议、E2EE 未改。源码版，尚未在华为开发者平台构建、未提交 AGC，新页面未经真机验证。
+
+**English**
+
+- **Developer tools extension dsh-mobile-devtools (13 new pages)**: the drawer's Work group gains Database (read-only queries + CSV export; passwords never pass through the phone, only a host credential reference), Code search (tap a hit to open the file at that line), Project info (edit app name / version / package name, plus editor theme), Dependencies (verify / update logs), Project memory & skills, Sub-agent tasks (read-only), Remote build (log polling, structure checks, save artifacts to the phone), Gitee (repos → PRs / Issues / pipelines, one-tap clone to the host) and SSH keys (generate / test / copy public key, clone GitHub repos). The server browser page gains a dev panel (console, network, cookies, run JS). These pages reach the host extension through the mobile plugin's existing encrypted `extension/data` relay; when the extension is not installed they show an install-command card instead of retrying as a network error.
+- **Local files / local code** (phone only): browse the app sandbox, create / rename / delete / edit text files, import from or export to the phone via the system file picker, upload to and download from the host; full-text local search with a line-numbered preview.
+- **Snapshot and Git pull fallback**: when the mobile plugin has no snapshot / pull patch (404), the app switches to dsh-mobile-devtools and remembers it; after a host switch or extension removal it retries the plugin; only when neither exists does it show install commands. A snapshot-only 401 while workspaces load fine is explained as the host's snapshot patch / permissions being overwritten by an upgrade, not as a revoked device.
+- **Git push confirmation**: branch, upstream, ahead / behind and uncommitted counts are shown before pushing; never force-pushes. Push / pull error codes (DIRTY, NO_UPSTREAM, DIVERGED, AUTH_FAILED, NON_FAST_FORWARD, …) get zh/en explanations; BROWSER_UNAVAILABLE points to the CDP port 9222 setting.
+- **Cleartext HTTP policy**: pairing QR candidates and manually added routes must be http(s) without credentials; LAN routes supplied by the host are allowed over cleartext only for private / loopback addresses, so a host cannot inject a public cleartext route.
+- **Gitee connector** (personal access token); an outdated host Companion shows an "Update Companion" placeholder card.
+- **First-launch language picker** (简体中文 / English; existing users are not asked), followed by the welcome guide, whose 4th screen now explains the devtools extension with its install command.
+- Database result rows are now UI row objects (no null entries in ForEach), reducing ArkUI build risk.
+- Version 1.2.0 / 1000020, 352 new zh/en strings. No new permissions; pairing, chat protocol and E2EE unchanged. Source release, not yet built on Huawei's developer platform or submitted to AGC; new pages not yet verified on a device.
+
 ## 1.1.4（versionCode 1000014，2026-12-28，对齐安卓 v1.1.18）
 
 **中文**

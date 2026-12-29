@@ -2,11 +2,20 @@
 
 Control the DSH (DeepSeek Harness) running on your computer or server from a HarmonyOS phone. Pair by scanning or pasting an invite: direct on the LAN, through a relay otherwise — the relay only ever sees end-to-end encrypted ciphertext.
 
-- Version: **1.1.4** (versionCode 1000014, 2026-12-28, parity with Android v1.1.18 chat delivery and offline draft fixes; source fix not yet built or submitted to AGC, 1.1.1 in invite testing). Bundle `com.qdmz.dshclient`
+- Version: **1.2.0** (versionCode 1000020, 2026-12-29, parity with Android v1.1.19: 13 devtools-extension pages, snapshot/pull fallback, cleartext policy, first-launch language picker; source release not yet built or submitted to AGC, 1.1.1 in invite testing). Bundle `com.qdmz.dshclient`
 - Privacy policy: [docs/privacy-policy.md](docs/privacy-policy.md) (zh/en; first-launch consent dialog, no sensitive permission requested before consent)
 - Platform: HarmonyOS 6.1.0 (API 23), ArkTS + ArkUI
 - 中文说明：[README.md](README.md) · Release notes: [RELEASE_NOTES.md](RELEASE_NOTES.md)
 - Like it? Star it on GitHub ⭐ https://github.com/qdmz/dsh-harmony-app
+
+## What's new in 1.2.0 (2026-12-29, parity with Android v1.1.19)
+
+- **Developer tools pages** (host needs [dsh-mobile-devtools](https://github.com/qdmz/dsh-mobile-devtools) 0.3.3): Database (read-only queries + CSV export), Code search, Project info, Dependencies, Project memory & skills, Sub-agent tasks, Remote build, Gitee, SSH keys & one-tap clone, and a dev panel for the server browser. Without the extension each page shows its install command.
+- **Local files / local code**: manage files in the app sandbox, import/export via the system picker, transfer to and from the host, full-text local search.
+- **Snapshots & Git pull** fall back to devtools when the mobile plugin lacks the patch API; pushing shows branch / upstream / ahead-behind for confirmation and never force-pushes.
+- **Security**: cleartext HTTP only for paired hosts and private / loopback routes; addresses with credentials or non-http(s) schemes are dropped.
+- **Also**: Gitee connector; first launch asks for the language before the welcome guide; the guide explains how to install devtools.
+- Version 1.2.0 / 1000020, 352 new zh/en strings. No new permissions; pairing, chat protocol and E2EE unchanged. Source release, not yet built or submitted to AGC.
 
 ## What's new in 1.1.4 (2026-12-28, parity with Android v1.1.18)
 
@@ -115,6 +124,12 @@ Control the DSH (DeepSeek Harness) running on your computer or server from a Har
    curl -fsSL https://cdn.jsdelivr.net/gh/qdmz/dsh-android-app@main/host-tools/companion/install.sh | sudo bash -s -- --all
    ```
    If jsDelivr is blocked use `https://raw.githubusercontent.com/qdmz/dsh-android-app/main/host-tools/companion/install.sh`. All ports bind 127.0.0.1; the app reaches them through the encrypted preview pipe. A relay must pass WebSocket upgrades.
+
+4. Optional — developer tools extension dsh-mobile-devtools 0.3.3 (database, code search, remote build, Gitee, SSH keys, snapshot/pull fallback): put the tgz in `~/.dsh/packages/` on the host, then
+   ```bash
+   dsh plugin --profile web add ~/.dsh/packages/dsh-mobile-devtools-0.3.3.tgz
+   ```
+   and restart DSH. The app reaches it through the mobile plugin's encrypted `extension/data` relay (no extra port). The browser dev panel needs the extension pointed at Chromium CDP 9222 (`DSH_BROWSER_CDP=http://127.0.0.1:9222`).
 
 ## Build
 
